@@ -1,0 +1,2467 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QualiTrack Academy — LMS ISO 9001:2026</title>
+  <!-- Tailwind CSS v3.4.1 -->
+  <script src="https://cdn.tailwindcss.com?v=3.4.1"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <!-- Phosphor Icons v2.1.1 -->
+  <script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+  <!-- html2pdf.js v0.10.1 untuk Cetak Sertifikat PDF -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#EFF6FF',
+              100: '#DBEAFE',
+              500: '#3B82F6',
+              600: '#1D74F5',
+              700: '#155BC4',
+            },
+            surface: '#F4F8FF'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #F4F8FF;
+      color: #1E293B;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    /* Custom scrollbar halus */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+    /* Area sertifikat untuk cetak PDF */
+    @media print {
+      body * { visibility: hidden; }
+      #sertifikat-print-area, #sertifikat-print-area * { visibility: visible; }
+      #sertifikat-print-area { position: fixed; left: 0; top: 0; width: 100%; }
+    }
+  </style>
+</head>
+<body class="min-h-screen w-full overflow-x-hidden bg-[#F4F8FF] text-slate-800 antialiased selection:bg-blue-100 selection:text-blue-700">
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- LOADING OVERLAY -->
+  <div id="global-loader" class="hidden fixed inset-0 z-50 bg-slate-900/30 backdrop-blur-xs flex items-center justify-center">
+    <div class="bg-white rounded-2xl px-6 py-5 shadow-xl flex items-center gap-3.5 border border-slate-100">
+      <div class="w-6 h-6 border-3 border-brand-600 border-t-transparent rounded-full animate-spin"></div>
+      <span id="loader-text" class="text-sm font-semibold text-slate-700">Memuat data...</span>
+    </div>
+  </div>
+
+  <!-- ==================== HALAMAN LOGIN ==================== -->
+  <div id="login-view" class="hidden min-h-screen w-full flex flex-col lg:flex-row bg-white">
+    <!-- Sisi Kiri Ilustrasi EdTech -->
+    <div class="lg:w-1/2 bg-gradient-to-br from-[#1D74F5] via-[#3B82F6] to-[#60A5FA] p-8 lg:p-14 flex flex-col justify-between text-white relative overflow-hidden">
+      <div class="absolute -top-24 -right-24 w-80 h-80 bg-white/10 rounded-full blur-2xl"></div>
+      <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-blue-900/20 rounded-full blur-2xl"></div>
+
+      <div class="relative z-10 flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-white text-brand-600 flex items-center justify-center shadow-md">
+          <i class="ph-fill ph-seal-check text-2xl"></i>
+        </div>
+        <div>
+          <span class="font-display font-extrabold text-xl tracking-tight block leading-none">QualiTrack</span>
+          <span class="text-xs text-blue-100 font-medium">Academy • ISO 9001:2026</span>
+        </div>
+      </div>
+
+      <div class="relative z-10 my-10 lg:my-0 max-w-md">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-xs font-semibold backdrop-blur-xs mb-4">
+          <i class="ph-fill ph-sparkle text-amber-300"></i> Edisi Terbaru Standar Mutu 2026
+        </span>
+        <h1 class="font-display text-3xl lg:text-4xl font-extrabold leading-tight mb-4">
+          Kuasai Klausul ISO 9001:2026 Secara Interaktif.
+        </h1>
+        <p class="text-blue-100 text-sm lg:text-base leading-relaxed">
+          Pelajari pembaruan standar sistem manajemen mutu, unduh dokumen SOP, uji pemahaman lewat kuis studi kasus, dan raih sertifikat kelulusan resmi internal.
+        </p>
+
+        <div class="mt-8 grid grid-cols-3 gap-3">
+          <div class="bg-white/15 backdrop-blur-xs rounded-2xl p-3.5 border border-white/15">
+            <div class="text-xl font-display font-bold">Klausul 4–10</div>
+            <div class="text-xs text-blue-100 mt-0.5">Materi Lengkap</div>
+          </div>
+          <div class="bg-white/15 backdrop-blur-xs rounded-2xl p-3.5 border border-white/15">
+            <div class="text-xl font-display font-bold">Kuis Kasus</div>
+            <div class="text-xs text-blue-100 mt-0.5">Skor Otomatis</div>
+          </div>
+          <div class="bg-white/15 backdrop-blur-xs rounded-2xl p-3.5 border border-white/15">
+            <div class="text-xl font-display font-bold">Sertifikat</div>
+            <div class="text-xs text-blue-100 mt-0.5">Cetak PDF</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="relative z-10 text-xs text-blue-100 flex items-center justify-between">
+        <span>Sistem Manajemen Mutu Terpadu</span>
+        <span>v1.0</span>
+      </div>
+    </div>
+
+    <!-- Sisi Kanan Form Login -->
+    <div class="lg:w-1/2 flex items-center justify-center p-6 sm:p-12 bg-[#F4F8FF]">
+      <div class="w-full max-w-md bg-white rounded-3xl p-8 sm:p-10 shadow-sm border border-slate-100">
+        <div class="mb-7">
+          <h2 class="font-display text-2xl font-bold text-slate-900">Selamat Datang Kembali!</h2>
+          <p class="text-sm text-slate-500 mt-1">Masuk untuk melanjutkan pembelajaran ISO 9001:2026 kamu.</p>
+        </div>
+
+        <form id="login-form" class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1.5">Username</label>
+            <div class="relative">
+              <i class="ph ph-user absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-lg"></i>
+              <input type="text" id="login-username" required placeholder="Masukkan username"
+                class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-brand-600 focus:ring-2 focus:ring-brand-100 outline-none text-sm transition" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1.5">Password</label>
+            <div class="relative">
+              <i class="ph ph-lock-simple absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-lg"></i>
+              <input type="password" id="login-password" required placeholder="Masukkan password"
+                class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-brand-600 focus:ring-2 focus:ring-brand-100 outline-none text-sm transition" />
+            </div>
+          </div>
+
+          <button type="submit"
+            class="w-full py-3.5 px-5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-sm shadow-blue-500/25 transition flex items-center justify-center gap-2 cursor-pointer mt-2">
+            <span>Masuk ke Kelas</span>
+            <i class="ph-bold ph-arrow-right"></i>
+          </button>
+        </form>
+
+        <div id="preview-hint" class="mt-6 p-3.5 rounded-2xl bg-blue-50/80 border border-blue-100 text-xs text-slate-600 flex items-start gap-2.5">
+          <i class="ph-fill ph-info text-brand-600 text-base shrink-0 mt-0.5"></i>
+          <div>
+            <span class="font-semibold text-slate-800">Mode Pratinjau Aktif:</span> Gunakan akun <code class="px-1.5 py-0.5 bg-white rounded border border-blue-200 font-semibold text-brand-700">admin</code> / <code class="px-1.5 py-0.5 bg-white rounded border border-blue-200 font-semibold text-brand-700">123</code> atau peserta <code class="px-1.5 py-0.5 bg-white rounded border border-blue-200 font-semibold text-brand-700">budi</code> / <code class="px-1.5 py-0.5 bg-white rounded border border-blue-200 font-semibold text-brand-700">123</code>.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== APLIKASI UTAMA (3-KOLOM DESKTOP-FIRST) ==================== -->
+  <div id="app-view" class="hidden min-h-screen w-full flex flex-col lg:flex-row">
+
+    <!-- HEADER MOBILE (Hanya tampil di layar kecil) -->
+    <header class="lg:hidden sticky top-0 z-30 h-16 bg-white border-b border-slate-200/80 px-4 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <button id="mobile-menu-btn" type="button" class="p-2 rounded-xl text-slate-600 hover:bg-slate-100">
+          <i class="ph-bold ph-list text-xl"></i>
+        </button>
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-xl bg-brand-600 text-white flex items-center justify-center">
+            <i class="ph-fill ph-seal-check text-lg"></i>
+          </div>
+          <span class="font-display font-bold text-base text-slate-900">QualiTrack</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <span id="mobile-streak-badge" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-50 text-amber-600 text-xs font-bold">
+          <i class="ph-fill ph-flame"></i> 0
+        </span>
+        <span id="mobile-points-badge" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-blue-50 text-brand-600 text-xs font-bold">
+          <i class="ph-fill ph-diamond"></i> 0
+        </span>
+      </div>
+    </header>
+
+    <!-- OVERLAY DRAWER MOBILE -->
+    <div id="mobile-drawer-backdrop" class="hidden fixed inset-0 z-40 bg-slate-900/40 backdrop-blur-xs lg:hidden"></div>
+
+    <!-- KOLOM 1: SIDEBAR NAVIGASI KIRI -->
+    <aside id="left-sidebar"
+      class="fixed lg:sticky top-0 left-0 z-40 h-screen w-64 shrink-0 bg-white border-r border-slate-200/70 flex flex-col justify-between transition-transform duration-200 -translate-x-full lg:translate-x-0">
+      <div>
+        <!-- Kepala Kolom Kiri (Tinggi seragam h-16) -->
+        <div class="h-16 px-5 border-b border-slate-100 flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-600 to-blue-400 text-white flex items-center justify-center shadow-sm">
+              <i class="ph-fill ph-seal-check text-xl"></i>
+            </div>
+            <div>
+              <div class="font-display font-extrabold text-base text-slate-900 leading-none">QualiTrack</div>
+              <div class="text-[11px] font-medium text-slate-400 mt-0.5">ISO 9001:2026 LMS</div>
+            </div>
+          </div>
+          <button id="close-mobile-menu" type="button" class="lg:hidden p-1.5 rounded-lg text-slate-400 hover:text-slate-600">
+            <i class="ph-bold ph-x text-lg"></i>
+          </button>
+        </div>
+
+        <!-- Menu Navigasi -->
+        <nav class="p-3.5 space-y-1" id="main-nav">
+          <button data-tab="beranda" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer">
+            <i class="ph-fill ph-house text-lg"></i>
+            <span>Beranda</span>
+          </button>
+          <button data-tab="modul" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer">
+            <i class="ph-fill ph-book-open-text text-lg"></i>
+            <span>Kurikulum Modul</span>
+          </button>
+          <button data-tab="kuis" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer">
+            <i class="ph-fill ph-exam text-lg"></i>
+            <span>Kuis & Evaluasi</span>
+          </button>
+          <button data-tab="sertifikat" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer">
+            <i class="ph-fill ph-certificate text-lg"></i>
+            <span>Sertifikat Kelulusan</span>
+          </button>
+
+          <!-- Menu Khusus Admin -->
+          <div id="admin-nav-section" class="hidden pt-3 mt-3 border-t border-slate-100 space-y-1">
+            <div class="px-3.5 pb-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">Panel Trainer / Admin</div>
+            <button data-tab="kelola-modul" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer">
+              <i class="ph-fill ph-folder-plus text-lg"></i>
+              <span>Kelola Modul & Soal</span>
+            </button>
+            <button data-tab="kelola-member" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer">
+              <i class="ph-fill ph-users-three text-lg"></i>
+              <span>Kelola Member</span>
+            </button>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Kartu Status Sertifikat & Profil Bawah -->
+      <div class="p-3.5 space-y-3">
+        <!-- Banner Mini Progres Kelulusan -->
+        <div class="p-4 rounded-2xl bg-gradient-to-br from-blue-50 to-indigo-50/70 border border-blue-100">
+          <div class="flex items-center gap-2 mb-1.5">
+            <span class="w-7 h-7 rounded-lg bg-amber-400 text-white flex items-center justify-center shadow-xs">
+              <i class="ph-fill ph-trophy text-sm"></i>
+            </span>
+            <span class="font-display font-bold text-xs text-slate-800">Status Sertifikasi</span>
+          </div>
+          <p id="sidebar-cert-desc" class="text-[11px] text-slate-600 leading-relaxed mb-2.5">
+            Selesaikan semua modul untuk membuka sertifikat PDF.
+          </p>
+          <button onclick="switchTab('sertifikat')" class="w-full py-2 px-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold transition cursor-pointer">
+            Lihat Sertifikat
+          </button>
+        </div>
+
+        <!-- Profil Pengguna & Ganti Password -->
+        <div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+          <button onclick="openProfileModal()" class="flex items-center gap-2.5 text-left hover:bg-slate-50 p-1.5 rounded-xl transition flex-1 min-w-0 cursor-pointer">
+            <div id="sidebar-avatar" class="w-9 h-9 rounded-full bg-brand-100 text-brand-700 font-display font-bold text-sm flex items-center justify-center shrink-0">
+              A
+            </div>
+            <div class="min-w-0">
+              <div id="sidebar-user-name" class="text-xs font-bold text-slate-800 truncate">Admin Mutu</div>
+              <div id="sidebar-user-role" class="text-[11px] text-slate-400 capitalize">Admin</div>
+            </div>
+          </button>
+          <button onclick="handleLogout()" title="Keluar" class="p-2 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer">
+            <i class="ph-bold ph-sign-out text-lg"></i>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- KOLOM 2: AREA UTAMA TENGAH -->
+    <main class="flex-1 min-w-0 flex flex-col">
+      <!-- Kepala Kolom Tengah (Tinggi seragam h-16 sejajar kiri & kanan) -->
+      <div class="hidden lg:flex sticky top-0 z-20 h-16 bg-[#F4F8FF]/90 backdrop-blur-md border-b border-slate-200/70 px-7 items-center justify-between gap-4">
+        <div class="relative w-full max-w-md">
+          <i class="ph ph-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-base"></i>
+          <input type="text" id="global-search" placeholder="Cari klausul, materi ISO 9001:2026, atau kuis..."
+            class="w-full pl-10 pr-4 py-2 rounded-full bg-white border border-slate-200/80 text-xs focus:border-brand-500 focus:ring-2 focus:ring-brand-100 outline-none transition" />
+        </div>
+        <div class="flex items-center gap-2 text-xs text-slate-500">
+          <span class="px-3 py-1 rounded-full bg-white border border-slate-200/80 font-medium text-slate-700">
+            Standar: <strong class="text-brand-600">ISO 9001:2026</strong>
+          </span>
+        </div>
+      </div>
+
+      <!-- Konten Dinamis Berdasarkan Tab -->
+      <div class="p-4 sm:p-6 lg:p-7 flex-1 max-w-5xl w-full mx-auto space-y-6">
+
+        <!-- ==================== TAB 1: BERANDA ==================== -->
+        <section id="tab-beranda" class="tab-section space-y-6">
+          <!-- Hero Welcome Banner (Inspirasi Lingora) -->
+          <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#8EC5FC] via-[#60A5FA] to-[#1D74F5] p-6 sm:p-8 text-white shadow-sm">
+            <div class="relative z-10 max-w-lg">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 backdrop-blur-xs text-xs font-semibold mb-3">
+                <i class="ph-fill ph-sparkle text-amber-200"></i>
+                <span>ISO 9001:2026 Quality Management</span>
+              </div>
+              <h1 class="font-display text-2xl sm:text-3xl font-extrabold leading-tight">
+                Halo, <span id="welcome-name">Peserta</span>! 👋
+              </h1>
+              <p class="text-sm sm:text-base text-blue-50 mt-2 leading-relaxed">
+                Satu langkah lebih dekat menuju pemahaman penuh sistem manajemen mutu ISO 9001:2026.
+              </p>
+              <div class="mt-5 flex flex-wrap items-center gap-3">
+                <button id="btn-continue-learning" class="px-5 py-3 rounded-2xl bg-brand-700 hover:bg-blue-900 text-white font-semibold text-sm shadow-sm transition inline-flex items-center gap-2 cursor-pointer">
+                  <span>Lanjutkan Belajar</span>
+                  <i class="ph-bold ph-arrow-right"></i>
+                </button>
+                <button onclick="switchTab('kuis')" class="px-4 py-3 rounded-2xl bg-white/20 hover:bg-white/30 backdrop-blur-xs text-white font-semibold text-sm transition cursor-pointer">
+                  Latihan Kuis
+                </button>
+              </div>
+            </div>
+
+            <!-- Ilustrasi Dekoratif Maskot / Lencana Mutu -->
+            <div class="hidden sm:flex absolute right-6 bottom-0 top-0 items-center justify-center pointer-events-none">
+              <div class="w-40 h-40 rounded-full bg-white/15 backdrop-blur-xs border border-white/25 flex flex-col items-center justify-center text-center p-4 shadow-lg">
+                <i class="ph-fill ph-medal text-5xl text-amber-300 drop-shadow"></i>
+                <span class="font-display font-extrabold text-sm mt-1">ISO 9001</span>
+                <span class="text-[11px] font-semibold text-blue-100">EDISI 2026</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Lanjutkan Modul Terakhir -->
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <h2 class="font-display font-bold text-base sm:text-lg text-slate-900">Lanjutkan Pembelajaran</h2>
+              <button onclick="switchTab('modul')" class="text-xs font-semibold text-brand-600 hover:underline cursor-pointer">Lihat Semua</button>
+            </div>
+            <div id="continue-module-card" class="bg-white rounded-3xl p-5 border border-slate-100 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <!-- Diisi via JS -->
+            </div>
+          </div>
+
+          <!-- Kategori / Pilar ISO 9001:2026 (Inspirasi Build Your Skills 4 kartu warna) -->
+          <div>
+            <h2 class="font-display font-bold text-base sm:text-lg text-slate-900 mb-3">Pilar Kompetensi ISO 9001:2026</h2>
+            <div id="category-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+              <!-- Diisi via JS -->
+            </div>
+          </div>
+
+          <!-- Daftar Modul Ringkas -->
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <h2 class="font-display font-bold text-base sm:text-lg text-slate-900">Daftar Modul Terbaru</h2>
+              <button onclick="switchTab('modul')" class="text-xs font-semibold text-brand-600 hover:underline cursor-pointer">Buka Kurikulum</button>
+            </div>
+            <div id="home-module-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <!-- Diisi via JS -->
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 2: KURIKULUM MODUL ==================== -->
+        <section id="tab-modul" class="tab-section hidden space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h1 class="font-display text-xl sm:text-2xl font-extrabold text-slate-900">Kurikulum ISO 9001:2026</h1>
+              <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Pelajari setiap klausul, unduh SOP lampiran, dan tandai selesai.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="filter-kategori" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700 outline-none focus:border-brand-500">
+                <option value="semua">Semua Kategori</option>
+                <option value="Konteks & Kepemimpinan">Klausul 4–5: Konteks & Kepemimpinan</option>
+                <option value="Perencanaan & Risiko">Klausul 6: Perencanaan & Risiko</option>
+                <option value="Dukungan & Operasi">Klausul 7–8: Dukungan & Operasi</option>
+                <option value="Evaluasi & Peningkatan">Klausul 9–10: Evaluasi & Peningkatan</option>
+              </select>
+              <select id="filter-status" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700 outline-none focus:border-brand-500">
+                <option value="semua">Semua Status</option>
+                <option value="belum">Belum Selesai</option>
+                <option value="selesai">Sudah Selesai</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="modul-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Kartu modul diisi JS -->
+          </div>
+        </section>
+
+        <!-- ==================== TAB 3: KUIS & EVALUASI ==================== -->
+        <section id="tab-kuis" class="tab-section hidden space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h1 class="font-display text-xl sm:text-2xl font-extrabold text-slate-900">Kuis & Evaluasi Pemahaman</h1>
+              <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Uji pemahamanmu per klausul ISO 9001:2026 dan kumpulkan poin skor.</p>
+            </div>
+          </div>
+
+          <!-- Daftar Paket Kuis per Modul -->
+          <div id="quiz-list-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Diisi JS -->
+          </div>
+
+          <!-- Riwayat Hasil Kuis -->
+          <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-100 shadow-xs">
+            <h2 class="font-display font-bold text-base text-slate-900 mb-3">Riwayat Hasil Kuis</h2>
+            <div id="quiz-history-list" class="space-y-2.5">
+              <!-- Diisi JS -->
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 4: SERTIFIKAT KELULUSAN PDF ==================== -->
+        <section id="tab-sertifikat" class="tab-section hidden space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h1 class="font-display text-xl sm:text-2xl font-extrabold text-slate-900">Sertifikat Kelulusan</h1>
+              <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Otomatis terbuka setelah kamu menyelesaikan seluruh modul ISO 9001:2026.</p>
+            </div>
+            <button id="btn-download-pdf" onclick="downloadSertifikatPDF()"
+              class="hidden px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-xs sm:text-sm shadow-sm inline-flex items-center gap-2 cursor-pointer">
+              <i class="ph-bold ph-file-pdf text-lg"></i>
+              <span>Unduh Sertifikat (PDF)</span>
+            </button>
+          </div>
+
+          <!-- Status Syarat Kelulusan -->
+          <div id="cert-requirement-banner" class="bg-white rounded-3xl p-5 border border-slate-100 shadow-xs">
+            <!-- Diisi JS -->
+          </div>
+
+          <!-- Pratinjau Sertifikat (Siap Cetak PDF) -->
+          <div id="cert-preview-wrapper" class="overflow-x-auto pb-2">
+            <div id="sertifikat-print-area"
+              class="min-w-[680px] max-w-3xl mx-auto bg-white rounded-2xl border-8 border-double border-brand-600/30 p-8 sm:p-12 shadow-md relative overflow-hidden">
+              <!-- Ornamen Sudut -->
+              <div class="absolute top-0 right-0 w-36 h-36 bg-blue-50 rounded-bl-full -z-0"></div>
+              <div class="absolute bottom-0 left-0 w-36 h-36 bg-amber-50/70 rounded-tr-full -z-0"></div>
+
+              <div class="relative z-10 text-center space-y-4">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-50 text-brand-700 font-display font-bold text-xs tracking-wider uppercase">
+                  <i class="ph-fill ph-seal-check text-base"></i> QualiTrack Academy • Sertifikat Kompetensi
+                </div>
+
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight pt-2">
+                  SERTIFIKAT KELULUSAN
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-500">Nomor Registrasi: <span id="cert-number" class="font-semibold text-slate-700">QT-2026-001</span></p>
+
+                <p class="text-sm text-slate-600 pt-2">Diberikan kepada:</p>
+                <div id="cert-recipient-name" class="font-display text-2xl sm:text-3xl font-extrabold text-brand-700 border-b-2 border-slate-200 inline-block px-8 pb-2">
+                  Nama Peserta
+                </div>
+
+                <p class="text-xs sm:text-sm text-slate-600 max-w-xl mx-auto leading-relaxed pt-2">
+                  Telah berhasil menyelesaikan seluruh kurikulum pembelajaran dan evaluasi pemahaman standar
+                  <strong class="text-slate-900">Sistem Manajemen Mutu ISO 9001:2026</strong>
+                  dengan rata-rata skor evaluasi <strong id="cert-avg-score" class="text-brand-600">100</strong>.
+                </p>
+
+                <div class="pt-8 grid grid-cols-3 items-end gap-4 text-xs text-slate-500">
+                  <div class="text-left">
+                    <div class="font-semibold text-slate-700" id="cert-date">28 November 2026</div>
+                    <div>Tanggal Penerbitan</div>
+                  </div>
+                  <div class="flex justify-center">
+                    <div class="w-16 h-16 rounded-full bg-amber-100 border-2 border-amber-400 flex flex-col items-center justify-center text-amber-700 shadow-xs">
+                      <i class="ph-fill ph-medal text-2xl"></i>
+                      <span class="text-[9px] font-extrabold">VERIFIED</span>
+                    </div>
+                  </div>
+                  <div class="text-right">
+                    <div class="font-display font-bold text-slate-800">Lead Quality Trainer</div>
+                    <div>QualiTrack Academy</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 5: KELOLA MODUL & SOAL (ADMIN) ==================== -->
+        <section id="tab-kelola-modul" class="tab-section hidden space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h1 class="font-display text-xl sm:text-2xl font-extrabold text-slate-900">Kelola Modul & Bank Soal</h1>
+              <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Tambah materi ISO 9001:2026, unggah lampiran SOP ke Google Drive, dan kelola kuis.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="openModulFormModal()" class="px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold inline-flex items-center gap-1.5 shadow-xs cursor-pointer">
+                <i class="ph-bold ph-plus"></i> Tambah Modul
+              </button>
+              <button onclick="openSoalFormModal()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold inline-flex items-center gap-1.5 shadow-xs cursor-pointer">
+                <i class="ph-bold ph-plus"></i> Tambah Soal Kuis
+              </button>
+            </div>
+          </div>
+
+          <!-- Tabel Daftar Modul Admin -->
+          <div class="bg-white rounded-3xl p-5 border border-slate-100 shadow-xs space-y-3">
+            <h2 class="font-display font-bold text-base text-slate-900">Daftar Modul Pembelajaran</h2>
+            <div id="admin-modul-list" class="divide-y divide-slate-100">
+              <!-- Diisi JS -->
+            </div>
+          </div>
+
+          <!-- Tabel Daftar Soal Kuis Admin -->
+          <div class="bg-white rounded-3xl p-5 border border-slate-100 shadow-xs space-y-3">
+            <h2 class="font-display font-bold text-base text-slate-900">Daftar Bank Soal Kuis</h2>
+            <div id="admin-soal-list" class="divide-y divide-slate-100">
+              <!-- Diisi JS -->
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 6: KELOLA MEMBER (ADMIN) ==================== -->
+        <section id="tab-kelola-member" class="tab-section hidden space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h1 class="font-display text-xl sm:text-2xl font-extrabold text-slate-900">Kelola Member & Peserta</h1>
+              <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Tambahkan akun karyawan/auditor atau atur status aktif anggota.</p>
+            </div>
+            <button onclick="openMemberModal()" class="px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold inline-flex items-center gap-1.5 shadow-xs cursor-pointer">
+              <i class="ph-bold ph-user-plus"></i> Tambah Member
+            </button>
+          </div>
+
+          <div class="bg-white rounded-3xl p-5 border border-slate-100 shadow-xs">
+            <div id="admin-member-list" class="divide-y divide-slate-100">
+              <!-- Diisi JS -->
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- KOLOM 3: PANEL KANAN (TARGET HARIAN & PAPAN PERINGKAT) -->
+    <aside class="w-full lg:w-80 shrink-0 bg-white lg:border-l border-t lg:border-t-0 border-slate-200/70 flex flex-col">
+      <!-- Kepala Kolom Kanan (Tinggi seragam h-16 sejajar kiri & tengah) -->
+      <div class="hidden lg:flex sticky top-0 z-20 h-16 bg-white border-b border-slate-100 px-5 items-center justify-end gap-3">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-50 text-amber-600 text-xs font-bold">
+          <i class="ph-fill ph-flame text-base"></i>
+          <span id="top-streak-count">0 Hari</span>
+        </div>
+        <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-blue-50 text-brand-600 text-xs font-bold">
+          <i class="ph-fill ph-diamond text-base"></i>
+          <span id="top-points-count">0 Poin</span>
+        </div>
+      </div>
+
+      <div class="p-5 space-y-5">
+        <!-- Kartu Target Belajar Harian (Inspirasi Lingora Your Daily Goal) -->
+        <div class="rounded-3xl bg-[#F8FAFC] border border-slate-100 p-5">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-display font-bold text-sm text-slate-900">Target Belajar Kamu</h3>
+            <span class="text-[11px] font-semibold text-brand-600 bg-blue-50 px-2.5 py-0.5 rounded-full">ISO 9001</span>
+          </div>
+
+          <div class="flex items-center gap-4">
+            <!-- Lingkaran Progres SVG -->
+            <div class="relative w-20 h-20 shrink-0 flex items-center justify-center">
+              <svg class="w-20 h-20 -rotate-90" viewBox="0 0 80 80">
+                <circle cx="40" cy="40" r="32" stroke="#E2E8F0" stroke-width="7" fill="none" />
+                <circle id="daily-ring" cx="40" cy="40" r="32" stroke="#1D74F5" stroke-width="7" fill="none"
+                  stroke-dasharray="201" stroke-dashoffset="201" stroke-linecap="round" class="transition-all duration-500" />
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                <i class="ph-fill ph-flame text-amber-500 text-sm"></i>
+                <span id="ring-percent" class="font-display font-extrabold text-xs text-slate-800">0%</span>
+              </div>
+            </div>
+
+            <div>
+              <div id="goal-headline" class="font-display font-bold text-sm text-slate-900">Ayo Mulai!</div>
+              <p id="goal-subtext" class="text-xs text-slate-500 mt-1 leading-relaxed">
+                0 dari 0 modul selesai dipelajari.
+              </p>
+            </div>
+          </div>
+
+          <!-- Indikator 7 Hari -->
+          <div class="mt-4 pt-4 border-t border-slate-200/70 grid grid-cols-7 gap-1 text-center" id="week-dots">
+            <!-- Diisi JS -->
+          </div>
+        </div>
+
+        <!-- Papan Peringkat (Leaderboard) -->
+        <div class="rounded-3xl bg-[#F8FAFC] border border-slate-100 p-5">
+          <div class="flex items-center justify-between mb-3.5">
+            <h3 class="font-display font-bold text-sm text-slate-900">Papan Peringkat</h3>
+            <span class="text-[11px] font-medium text-slate-400">Skor Kuis & Modul</span>
+          </div>
+          <div id="leaderboard-list" class="space-y-2.5">
+            <!-- Diisi JS -->
+          </div>
+        </div>
+
+        <!-- Kartu Misi Sertifikat -->
+        <div class="rounded-3xl bg-gradient-to-br from-blue-50 to-sky-100/60 border border-blue-100 p-4 flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-white text-amber-500 flex items-center justify-center shadow-xs shrink-0">
+            <i class="ph-fill ph-gift text-2xl"></i>
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="font-display font-bold text-xs text-slate-900">Buka Sertifikat Resmi</div>
+            <p id="right-cert-progress-text" class="text-[11px] text-slate-600 mt-0.5">Selesaikan seluruh modul wajib.</p>
+            <div class="w-full h-1.5 bg-white rounded-full overflow-hidden mt-2">
+              <div id="right-cert-bar" class="h-full bg-brand-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ==================== MODAL BACA MODUL & LAMPIRAN ==================== -->
+  <div id="modal-baca-modul" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span id="read-kode-badge" class="px-2.5 py-1 rounded-lg bg-blue-50 text-brand-700 font-display font-bold text-xs shrink-0">Klausul 4</span>
+          <h3 id="read-judul" class="font-display font-bold text-base sm:text-lg text-slate-900 truncate">Judul Modul</h3>
+        </div>
+        <button onclick="closeModal('modal-baca-modul')" class="p-2 rounded-xl text-slate-400 hover:bg-slate-100 hover:text-slate-600 cursor-pointer">
+          <i class="ph-bold ph-x text-lg"></i>
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-5 flex-1">
+        <div class="flex flex-wrap items-center gap-3 text-xs text-slate-500">
+          <span class="inline-flex items-center gap-1"><i class="ph ph-folder"></i> <span id="read-kategori">Kategori</span></span>
+          <span class="inline-flex items-center gap-1"><i class="ph ph-clock"></i> <span id="read-durasi">10 menit</span></span>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-blue-50/70 border border-blue-100 text-xs sm:text-sm text-slate-700">
+          <strong class="text-brand-700 block mb-1">Ringkasan Utama:</strong>
+          <span id="read-ringkasan"></span>
+        </div>
+
+        <div id="read-isi-materi" class="text-sm text-slate-700 leading-relaxed whitespace-pre-line space-y-3">
+          <!-- Isi materi -->
+        </div>
+
+        <!-- Lampiran SOP (Google Drive) & Video Pembelajaran -->
+        <div id="read-attachments-box" class="space-y-3 pt-2 border-t border-slate-100">
+          <h4 class="font-display font-bold text-xs uppercase tracking-wider text-slate-400">Lampiran Materi & Referensi</h4>
+          <div id="read-lampiran-sop" class="hidden"></div>
+          <div id="read-video-link" class="hidden"></div>
+        </div>
+      </div>
+
+      <div class="px-6 py-4 bg-slate-50 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+        <button id="btn-start-module-quiz" class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:border-brand-500 text-slate-700 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer">
+          <i class="ph-bold ph-exam text-brand-600"></i> Kerjakan Kuis Modul Ini
+        </button>
+        <button id="btn-mark-complete" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold inline-flex items-center gap-1.5 shadow-xs cursor-pointer">
+          <i class="ph-bold ph-check-circle"></i> <span>Tandai Modul Selesai</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL PENGERJAAN KUIS ==================== -->
+  <div id="modal-kerjakan-kuis" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-brand-600">Evaluasi Pemahaman</span>
+          <h3 id="quiz-modal-title" class="font-display font-bold text-base sm:text-lg text-slate-900">Kuis ISO 9001:2026</h3>
+        </div>
+        <button onclick="closeModal('modal-kerjakan-kuis')" class="p-2 rounded-xl text-slate-400 hover:bg-slate-100 cursor-pointer">
+          <i class="ph-bold ph-x text-lg"></i>
+        </button>
+      </div>
+
+      <form id="quiz-submit-form" class="p-6 overflow-y-auto space-y-5 flex-1">
+        <div id="quiz-questions-wrapper" class="space-y-5">
+          <!-- Soal pilihan ganda diisi JS -->
+        </div>
+      </form>
+
+      <div class="px-6 py-4 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
+        <span id="quiz-question-count" class="text-xs font-medium text-slate-500">0 Pertanyaan</span>
+        <button type="submit" form="quiz-submit-form" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold inline-flex items-center gap-1.5 shadow-xs cursor-pointer">
+          <i class="ph-bold ph-paper-plane-tilt"></i> Kirim Jawaban & Lihat Skor
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL TAMBAH/EDIT MODUL (ADMIN) ==================== -->
+  <div id="modal-form-modul" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+        <h3 id="modal-modul-heading" class="font-display font-bold text-base sm:text-lg text-slate-900">Tambah Modul ISO 9001:2026</h3>
+        <button onclick="closeModal('modal-form-modul')" class="p-2 rounded-xl text-slate-400 hover:bg-slate-100 cursor-pointer">
+          <i class="ph-bold ph-x text-lg"></i>
+        </button>
+      </div>
+
+      <form id="form-modul" class="p-6 overflow-y-auto space-y-4 flex-1">
+        <input type="hidden" id="modul-id" />
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Kode Klausul *</label>
+            <input type="text" id="modul-kode" required placeholder="Mis. Klausul 4.1"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs focus:border-brand-500 outline-none" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Kategori Pilar *</label>
+            <select id="modul-kategori" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs focus:border-brand-500 outline-none">
+              <option value="Konteks & Kepemimpinan">Konteks & Kepemimpinan (Klausul 4–5)</option>
+              <option value="Perencanaan & Risiko">Perencanaan & Risiko (Klausul 6)</option>
+              <option value="Dukungan & Operasi">Dukungan & Operasi (Klausul 7–8)</option>
+              <option value="Evaluasi & Peningkatan">Evaluasi & Peningkatan (Klausul 9–10)</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Judul Modul *</label>
+          <input type="text" id="modul-judul" required placeholder="Contoh: Konteks Organisasi & Perubahan Iklim"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs focus:border-brand-500 outline-none" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Ringkasan Singkat *</label>
+          <input type="text" id="modul-ringkasan" required placeholder="Inti pembahasan klausul dalam 1-2 kalimat"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs focus:border-brand-500 outline-none" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Isi Materi Lengkap *</label>
+          <textarea id="modul-isi" rows="5" required placeholder="Tuliskan penjelasan detail persyaratan ISO 9001:2026, contoh penerapan, dan poin audit..."
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs focus:border-brand-500 outline-none"></textarea>
+        </div>
+
+        <!-- Upload File Lampiran SOP ke Google Drive -->
+        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
+          <label class="block text-xs font-semibold text-slate-700">
+            <i class="ph-bold ph-google-drive-logo text-brand-600"></i> Unggah Lampiran SOP / Diagram (Google Drive)
+          </label>
+          <input type="file" id="modul-file-input" accept="image/*,.pdf,.doc,.docx"
+            class="block w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-brand-700 hover:file:bg-blue-100 cursor-pointer" />
+          <input type="hidden" id="modul-lampiran-url" />
+          <p id="modul-lampiran-status" class="text-[11px] text-slate-500">Pilih gambar infografis atau dokumen SOP untuk disimpan otomatis ke Drive.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Tautan Video Pembelajaran (Opsional)</label>
+            <input type="url" id="modul-video" placeholder="https://drive.google.com/... atau YouTube"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs focus:border-brand-500 outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Durasi (Menit) *</label>
+            <input type="number" id="modul-durasi" min="1" value="10" required
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs focus:border-brand-500 outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Urutan Tampil *</label>
+          <input type="number" id="modul-urutan" min="1" value="1" required
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs focus:border-brand-500 outline-none" />
+        </div>
+      </form>
+
+      <div class="px-6 py-4 bg-slate-50 border-t border-slate-100 flex justify-end gap-2">
+        <button type="button" onclick="closeModal('modal-form-modul')" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-200/70 cursor-pointer">Batal</button>
+        <button type="submit" form="form-modul" class="px-5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold cursor-pointer">Simpan Modul</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL TAMBAH/EDIT SOAL KUIS (ADMIN) ==================== -->
+  <div id="modal-form-soal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+        <h3 id="modal-soal-heading" class="font-display font-bold text-base sm:text-lg text-slate-900">Tambah Soal Kuis</h3>
+        <button onclick="closeModal('modal-form-soal')" class="p-2 rounded-xl text-slate-400 hover:bg-slate-100 cursor-pointer">
+          <i class="ph-bold ph-x text-lg"></i>
+        </button>
+      </div>
+
+      <form id="form-soal" class="p-6 overflow-y-auto space-y-3.5 flex-1">
+        <input type="hidden" id="soal-id" />
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Pilih Modul Terkait *</label>
+          <select id="soal-modul-id" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs focus:border-brand-500 outline-none"></select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Pertanyaan Studi Kasus / Klausul *</label>
+          <textarea id="soal-pertanyaan" rows="3" required placeholder="Tuliskan pertanyaan kuis..."
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs focus:border-brand-500 outline-none"></textarea>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Pilihan A *</label>
+            <input type="text" id="soal-opsi-a" required class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs outline-none focus:border-brand-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Pilihan B *</label>
+            <input type="text" id="soal-opsi-b" required class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs outline-none focus:border-brand-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Pilihan C *</label>
+            <input type="text" id="soal-opsi-c" required class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs outline-none focus:border-brand-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Pilihan D *</label>
+            <input type="text" id="soal-opsi-d" required class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs outline-none focus:border-brand-500" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Kunci Jawaban Benar *</label>
+          <select id="soal-kunci" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-bold text-emerald-700 outline-none focus:border-brand-500">
+            <option value="A">Pilihan A</option>
+            <option value="B">Pilihan B</option>
+            <option value="C">Pilihan C</option>
+            <option value="D">Pilihan D</option>
+          </select>
+        </div>
+      </form>
+
+      <div class="px-6 py-4 bg-slate-50 border-t border-slate-100 flex justify-end gap-2">
+        <button type="button" onclick="closeModal('modal-form-soal')" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-200/70 cursor-pointer">Batal</button>
+        <button type="submit" form="form-soal" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold cursor-pointer">Simpan Soal</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL KELOLA MEMBER (ADMIN) ==================== -->
+  <div id="modal-member" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+        <h3 id="modal-member-heading" class="font-display font-bold text-base text-slate-900">Tambah Member Baru</h3>
+        <button onclick="closeModal('modal-member')" class="p-2 rounded-xl text-slate-400 hover:bg-slate-100 cursor-pointer">
+          <i class="ph-bold ph-x text-lg"></i>
+        </button>
+      </div>
+      <form id="form-member" class="p-6 space-y-3.5">
+        <input type="hidden" id="member-id" />
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Lengkap *</label>
+          <input type="text" id="member-nama" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs outline-none focus:border-brand-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Username Login *</label>
+          <input type="text" id="member-username" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs outline-none focus:border-brand-500" />
+        </div>
+        <div id="member-password-wrap">
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Password Awal *</label>
+          <input type="password" id="member-password" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs outline-none focus:border-brand-500" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Peran (Role) *</label>
+            <select id="member-role" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs outline-none focus:border-brand-500">
+              <option value="peserta">Peserta</option>
+              <option value="admin">Admin / Trainer</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Status Akun</label>
+            <select id="member-aktif" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs outline-none focus:border-brand-500">
+              <option value="true">Aktif</option>
+              <option value="false">Nonaktif</option>
+            </select>
+          </div>
+        </div>
+      </form>
+      <div class="px-6 py-4 bg-slate-50 border-t border-slate-100 flex justify-end gap-2">
+        <button type="button" onclick="closeModal('modal-member')" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-200/70 cursor-pointer">Batal</button>
+        <button type="submit" form="form-member" class="px-5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold cursor-pointer">Simpan Akun</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL PROFIL & GANTI PASSWORD ==================== -->
+  <div id="modal-profile" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+        <h3 class="font-display font-bold text-base text-slate-900">Profil & Keamanan Akun</h3>
+        <button onclick="closeModal('modal-profile')" class="p-2 rounded-xl text-slate-400 hover:bg-slate-100 cursor-pointer">
+          <i class="ph-bold ph-x text-lg"></i>
+        </button>
+      </div>
+      <div class="p-6 space-y-4">
+        <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-slate-50">
+          <div id="profile-modal-avatar" class="w-11 h-11 rounded-full bg-brand-600 text-white font-display font-bold flex items-center justify-center">A</div>
+          <div>
+            <div id="profile-modal-name" class="font-display font-bold text-sm text-slate-900">Nama</div>
+            <div id="profile-modal-username" class="text-xs text-slate-500">@username</div>
+          </div>
+        </div>
+
+        <form id="form-change-password" class="space-y-3">
+          <h4 class="font-display font-bold text-xs uppercase tracking-wider text-slate-400">Ganti Password</h4>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Password Lama *</label>
+            <input type="password" id="pwd-lama" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs outline-none focus:border-brand-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Password Baru *</label>
+            <input type="password" id="pwd-baru" required minlength="3" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs outline-none focus:border-brand-500" />
+          </div>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold cursor-pointer">
+            Perbarui Password
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SCRIPT UTAMA & KONTRAK ==================== -->
+  <script>
+    const APP_NAME = "QualiTrack-Academy9001"; // GANTI: APP_NAME (nama aplikasi)
+    const APP_URL = "https://script.google.com/macros/s/AKfycbxQO_Dh9wSgneeTwDIPN9I5BjrWSVZYEkEH_EbbbgAKa7Z-SMD4O_x60DL1Yy27-RN-/exec"; // GANTI: APP_URL (Web App URL dari Apps Script)
+    const PREVIEW_MODE = false; // GANTI: PREVIEW_MODE (true = data contoh, false = data asli)
+
+    /* @kontrak:mulai */
+    const KONTRAK = {
+      "app": "qualitrack-iso9001",
+      "version": "1.0",
+      "roles": ["admin", "peserta"],
+      "schema": {
+        "Users": {
+          "id": "id",
+          "username": "text!",
+          "password": "password",
+          "nama": "text!",
+          "role": "enum:admin|peserta!",
+          "aktif": "bool",
+          "createdAt": "datetime"
+        },
+        "ModulISO": {
+          "id": "id",
+          "kodeKlausul": "text!",
+          "judul": "text!",
+          "kategori": "enum:Konteks & Kepemimpinan|Perencanaan & Risiko|Dukungan & Operasi|Evaluasi & Peningkatan!",
+          "ringkasan": "text!",
+          "isiMateri": "text!",
+          "lampiranSOP": "image",
+          "linkVideo": "text",
+          "durasiMenit": "number!",
+          "urutan": "number!",
+          "createdAt": "datetime"
+        },
+        "SoalKuis": {
+          "id": "id",
+          "modulId": "text!",
+          "pertanyaan": "text!",
+          "opsiA": "text!",
+          "opsiB": "text!",
+          "opsiC": "text!",
+          "opsiD": "text!",
+          "kunciJawaban": "enum:A|B|C|D!",
+          "createdAt": "datetime"
+        },
+        "ProgresBelajar": {
+          "id": "id",
+          "userId": "text",
+          "modulId": "text!",
+          "statusSelesai": "bool!",
+          "tanggalSelesai": "date!",
+          "createdAt": "datetime"
+        },
+        "HasilKuis": {
+          "id": "id",
+          "userId": "text",
+          "modulId": "text!",
+          "skor": "number!",
+          "jumlahBenar": "number!",
+          "totalSoal": "number!",
+          "tanggalKerja": "date!",
+          "createdAt": "datetime"
+        }
+      },
+      "baca": {
+        "Users": ["admin", "peserta"],
+        "ModulISO": ["admin", "peserta"],
+        "SoalKuis": ["admin", "peserta"],
+        "ProgresBelajar": ["admin", "peserta"],
+        "HasilKuis": ["admin", "peserta"]
+      },
+      "actions": {
+        "login": { "roles": ["publik"], "data": ["username", "password"] },
+        "logout": { "roles": ["admin", "peserta"], "data": [] },
+        "changePassword": { "roles": ["admin", "peserta"], "data": ["passwordLama", "passwordBaru"] },
+        "getInitialData": { "roles": ["admin", "peserta"], "data": [] },
+        "createUsers": { "roles": ["admin"], "data": ["username", "password", "nama", "role", "aktif"] },
+        "updateUsers": { "roles": ["admin"], "data": ["id", "username", "nama", "role", "aktif"] },
+        "createModulISO": { "roles": ["admin"], "data": ["kodeKlausul", "judul", "kategori", "ringkasan", "isiMateri", "lampiranSOP", "linkVideo", "durasiMenit", "urutan"] },
+        "updateModulISO": { "roles": ["admin"], "data": ["id", "kodeKlausul", "judul", "kategori", "ringkasan", "isiMateri", "lampiranSOP", "linkVideo", "durasiMenit", "urutan"] },
+        "deleteModulISO": { "roles": ["admin"], "data": ["id"] },
+        "createSoalKuis": { "roles": ["admin"], "data": ["modulId", "pertanyaan", "opsiA", "opsiB", "opsiC", "opsiD", "kunciJawaban"] },
+        "updateSoalKuis": { "roles": ["admin"], "data": ["id", "modulId", "pertanyaan", "opsiA", "opsiB", "opsiC", "opsiD", "kunciJawaban"] },
+        "deleteSoalKuis": { "roles": ["admin"], "data": ["id"] },
+        "createProgresBelajar": { "roles": ["admin", "peserta"], "data": ["modulId", "statusSelesai", "tanggalSelesai"] },
+        "updateProgresBelajar": { "roles": ["admin", "peserta"], "data": ["id", "modulId", "statusSelesai", "tanggalSelesai"] },
+        "deleteProgresBelajar": { "roles": ["admin", "peserta"], "data": ["id"] },
+        "createHasilKuis": { "roles": ["admin", "peserta"], "data": ["modulId", "skor", "jumlahBenar", "totalSoal", "tanggalKerja"] },
+        "updateHasilKuis": { "roles": ["admin", "peserta"], "data": ["id", "modulId", "skor", "jumlahBenar", "totalSoal", "tanggalKerja"] },
+        "deleteHasilKuis": { "roles": ["admin", "peserta"], "data": ["id"] }
+      }
+    };
+    /* @kontrak:selesai */
+
+    // ==================== STATE APLIKASI ====================
+    const TOKEN_KEY = "qualitrack_iso_token";
+    let currentUser = null;
+    let activeTab = "beranda";
+    let activeModulId = null;
+    let activeQuizModulId = null;
+    let searchKeyword = "";
+
+    let store = {
+      Users: [],
+      ModulISO: [],
+      SoalKuis: [],
+      ProgresBelajar: [],
+      HasilKuis: []
+    };
+
+    // ==================== DATA CONTOH UNTUK PREVIEW_MODE ====================
+    const mockDb = {
+      Users: [
+        { id: "u1", username: "admin", password: "123", nama: "Rina Kusuma (Lead Trainer)", role: "admin", aktif: true, createdAt: "2026-11-01T08:00:00Z" },
+        { id: "u2", username: "budi", password: "123", nama: "Budi Santoso", role: "peserta", aktif: true, createdAt: "2026-11-02T09:00:00Z" },
+        { id: "u3", username: "siti", password: "123", nama: "Siti Rahmawati", role: "peserta", aktif: true, createdAt: "2026-11-03T10:00:00Z" },
+        { id: "u4", username: "dimas", password: "123", nama: "Dimas Pratama", role: "peserta", aktif: true, createdAt: "2026-11-04T11:00:00Z" }
+      ],
+      ModulISO: [
+        {
+          id: "m1",
+          kodeKlausul: "Klausul 4",
+          judul: "Konteks Organisasi & Perubahan Iklim",
+          kategori: "Konteks & Kepemimpinan",
+          ringkasan: "Memahami isu internal-eksternal, kebutuhan pihak berkepentingan, serta pertimbangan perubahan iklim pada sistem mutu.",
+          isiMateri: "1. Menentukan Isu Internal dan Eksternal (Klausul 4.1)\nOrganisasi wajib mengidentifikasi faktor yang memengaruhi tujuan strategis dan hasil sistem manajemen mutu, termasuk aspek ketahanan rantai pasok, transformasi digital, dan relevansi perubahan iklim (climate change).\n\n2. Memahami Kebutuhan Pihak Berkepentingan (Klausul 4.2)\nPelanggan, pemasok, regulator, dan masyarakat sekitar memiliki ekspektasi yang harus dipetakan serta dipantau secara berkala.\n\n3. Menetapkan Ruang Lingkup SMM (Klausul 4.3)\nRuang lingkup harus terdokumentasi dan mencakup seluruh produk, layanan, serta lokasi operasional yang relevan.",
+          lampiranSOP: "https://placehold.co/800x450/EFF6FF/1D74F5?text=SOP-QM-04+Matriks+Konteks+Organisasi+ISO+9001:2026",
+          linkVideo: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+          durasiMenit: 12,
+          urutan: 1,
+          createdAt: "2026-11-05T08:00:00Z"
+        },
+        {
+          id: "m2",
+          kodeKlausul: "Klausul 5",
+          judul: "Kepemimpinan, Budaya Mutu & Perilaku Etis",
+          kategori: "Konteks & Kepemimpinan",
+          ringkasan: "Komitmen manajemen puncak dalam membangun budaya mutu (quality culture), perilaku etis, dan fokus pelanggan.",
+          isiMateri: "1. Kepemimpinan dan Komitmen (Klausul 5.1)\nManajemen puncak mengambil akuntabilitas penuh atas efektivitas SMM dan memastikan kebijakan mutu selaras dengan arah strategis perusahaan.\n\n2. Budaya Mutu & Integritas (Pembaruan ISO 9001:2026)\nPimpinan mendorong kesadaran mutu di seluruh lini, mencegah pemalsuan catatan mutu, serta memastikan komunikasi terbuka saat ditemukan ketidaksesuaian.\n\n3. Kebijakan Mutu & Peran Organisasi (Klausul 5.2–5.3)\nKebijakan mutu harus dipahami dan diterapkan oleh seluruh karyawan dengan pembagian wewenang yang jelas.",
+          lampiranSOP: "https://placehold.co/800x450/ECFDF5/059669?text=SOP-QM-05+Kebijakan+dan+Budaya+Mutu+2026",
+          linkVideo: "",
+          durasiMenit: 10,
+          urutan: 2,
+          createdAt: "2026-11-05T08:30:00Z"
+        },
+        {
+          id: "m3",
+          kodeKlausul: "Klausul 6",
+          judul: "Perencanaan Risiko, Peluang & Manajemen Perubahan",
+          kategori: "Perencanaan & Risiko",
+          ringkasan: "Menyusun tindakan mitigasi risiko, memanfaatkan peluang inovasi, dan mengendalikan perubahan secara terencana.",
+          isiMateri: "1. Tindakan Mengatasi Risiko dan Peluang (Klausul 6.1)\nMemisahkan pendekatan identifikasi risiko (pencegahan dampak negatif) dan peluang (peningkatan kinerja dan kepuasan pelanggan).\n\n2. Sasaran Mutu dan Perencanaan Pencapaiannya (Klausul 6.2)\nSasaran mutu harus terukur (SMART), dipantau progresnya, dan memiliki penanggung jawab yang jelas.\n\n3. Perencanaan Perubahan (Klausul 6.3)\nSetiap perubahan proses, teknologi, atau struktur organisasi harus mempertimbangkan integritas sistem manajemen mutu dan ketersediaan sumber daya.",
+          lampiranSOP: "https://placehold.co/800x450/FFF7ED/EA580C?text=Form-RM-06+Register+Risiko+dan+Peluang+2026",
+          linkVideo: "",
+          durasiMenit: 15,
+          urutan: 3,
+          createdAt: "2026-11-05T09:00:00Z"
+        },
+        {
+          id: "m4",
+          kodeKlausul: "Klausul 7–8",
+          judul: "Dukungan Sumber Daya, Kompetensi & Operasi Mutu",
+          kategori: "Dukungan & Operasi",
+          ringkasan: "Pengelolaan kompetensi SDM, informasi terdokumentasi digital, pengendalian penyedia eksternal, dan realisasi produk.",
+          isiMateri: "1. Sumber Daya & Kompetensi (Klausul 7.1–7.2)\nMemastikan personel memiliki kompetensi yang dibuktikan dengan pendidikan, pelatihan, atau pengalaman kerja yang relevan.\n\n2. Informasi Terdokumentasi (Klausul 7.5)\nPengendalian dokumen digital, keamanan akses data, dan kemudahan telusur rekaman mutu.\n\n3. Perencanaan & Pengendalian Operasional (Klausul 8.1–8.7)\nMencakup tinjauan persyaratan pelanggan, desain pengembangan, pengendalian pemasok eksternal, serta penanganan output yang tidak sesuai.",
+          lampiranSOP: "",
+          linkVideo: "",
+          durasiMenit: 18,
+          urutan: 4,
+          createdAt: "2026-11-05T09:30:00Z"
+        },
+        {
+          id: "m5",
+          kodeKlausul: "Klausul 9–10",
+          judul: "Evaluasi Kinerja, Audit Internal & Peningkatan Berkelanjutan",
+          kategori: "Evaluasi & Peningkatan",
+          ringkasan: "Pemantauan kepuasan pelanggan, pelaksanaan audit internal berbasis risiko, tinjauan manajemen, dan tindakan korektif.",
+          isiMateri: "1. Pemantauan, Pengukuran & Analisis (Klausul 9.1)\nMengevaluasi tren kepuasan pelanggan dan efektivitas proses menggunakan data objektif.\n\n2. Audit Internal & Tinjauan Manajemen (Klausul 9.2–9.3)\nAudit internal dilakukan secara independen untuk memverifikasi kesesuaian terhadap ISO 9001:2026, dilanjutkan tinjauan manajemen berkala.\n\n3. Ketidaksesuaian & Tindakan Korektif (Klausul 10.2)\nMenganalisis akar masalah (Root Cause Analysis) agar ketidaksesuaian tidak terulang kembali dan mendorong inovasi berkelanjutan.",
+          lampiranSOP: "https://placehold.co/800x450/F5F3FF/7C3AED?text=SOP-IA-09+Checklist+Audit+Internal+ISO+9001:2026",
+          linkVideo: "",
+          durasiMenit: 14,
+          urutan: 5,
+          createdAt: "2026-11-05T10:00:00Z"
+        }
+      ],
+      SoalKuis: [
+        {
+          id: "s1",
+          modulId: "m1",
+          pertanyaan: "Dalam pembaruan ISO 9001:2026 pada Klausul 4.1, aspek baru apa yang wajib ditentukan organisasi apakah relevan dengan konteks organisasinya?",
+          opsiA: "Perubahan iklim (Climate Change)",
+          opsiB: "Dekorasi ruang kantor",
+          opsiC: "Jumlah kendaraan pribadi karyawan",
+          opsiD: "Warna seragam kerja tahunan",
+          kunciJawaban: "A",
+          createdAt: "2026-11-05T10:15:00Z"
+        },
+        {
+          id: "s2",
+          modulId: "m1",
+          pertanyaan: "Apa tujuan utama dari Klausul 4.2 mengenai pihak berkepentingan (interested parties)?",
+          opsiA: "Menghapus semua keluhan pelanggan secara otomatis",
+          opsiB: "Menentukan pihak yang relevan dan persyaratan mereka terhadap sistem manajemen mutu",
+          opsiC: "Membatasi kerja sama hanya dengan satu pemasok",
+          opsiD: "Menggantikan fungsi audit eksternal",
+          kunciJawaban: "B",
+          createdAt: "2026-11-05T10:20:00Z"
+        },
+        {
+          id: "s3",
+          modulId: "m2",
+          pertanyaan: "Siapa yang memegang akuntabilitas utama atas efektivitas Sistem Manajemen Mutu menurut Klausul 5.1?",
+          opsiA: "Hanya staf administrasi dokumen",
+          opsiB: "Auditor eksternal lembaga sertifikasi",
+          opsiC: "Manajemen Puncak (Top Management)",
+          opsiD: "Pemasok bahan baku",
+          kunciJawaban: "C",
+          createdAt: "2026-11-05T10:25:00Z"
+        },
+        {
+          id: "s4",
+          modulId: "m3",
+          pertanyaan: "Sasaran mutu yang ditetapkan perusahaan pada Klausul 6.2 harus memenuhi kriteria berikut, KECUALI:",
+          opsiA: "Konsisten dengan kebijakan mutu",
+          opsiB: "Terukur dan dipantau secara berkala",
+          opsiC: "Dirahasiakan dari seluruh kepala departemen",
+          opsiD: "Dikomunikasikan dan diperbarui bila perlu",
+          kunciJawaban: "C",
+          createdAt: "2026-11-05T10:30:00Z"
+        },
+        {
+          id: "s5",
+          modulId: "m4",
+          pertanyaan: "Bagaimana organisasi membuktikan kompetensi personel sesuai Klausul 7.2?",
+          opsiA: "Berdasarkan pendidikan, pelatihan, atau pengalaman yang sesuai serta menyimpan buktinya",
+          opsiB: "Cukup dengan absensi kehadiran harian",
+          opsiC: "Hanya berdasarkan masa kerja di atas 10 tahun",
+          opsiD: "Tidak perlu bukti terdokumentasi",
+          kunciJawaban: "A",
+          createdAt: "2026-11-05T10:35:00Z"
+        },
+        {
+          id: "s6",
+          modulId: "m5",
+          pertanyaan: "Apa langkah pertama saat ditemukan ketidaksesuaian produk/layanan menurut Klausul 10.2?",
+          opsiA: "Mengabaikannya jika pelanggan belum protes",
+          opsiB: "Bereaksi mengendalikan dan memperbaikinya serta menangani konsekuensinya",
+          opsiC: "Menghapus catatan produksi hari itu",
+          opsiD: "Menunggu audit tahun depan",
+          kunciJawaban: "B",
+          createdAt: "2026-11-05T10:40:00Z"
+        }
+      ],
+      ProgresBelajar: [
+        { id: "p1", userId: "u2", modulId: "m1", statusSelesai: true, tanggalSelesai: "2026-11-25", createdAt: "2026-11-25T10:00:00Z" },
+        { id: "p2", userId: "u2", modulId: "m2", statusSelesai: true, tanggalSelesai: "2026-11-26", createdAt: "2026-11-26T11:00:00Z" },
+        { id: "p3", userId: "u2", modulId: "m3", statusSelesai: true, tanggalSelesai: "2026-11-27", createdAt: "2026-11-27T14:00:00Z" },
+        { id: "p4", userId: "u3", modulId: "m1", statusSelesai: true, tanggalSelesai: "2026-11-26", createdAt: "2026-11-26T09:00:00Z" },
+        { id: "p5", userId: "u3", modulId: "m2", statusSelesai: true, tanggalSelesai: "2026-11-27", createdAt: "2026-11-27T09:30:00Z" },
+        { id: "p6", userId: "u1", modulId: "m1", statusSelesai: true, tanggalSelesai: "2026-11-27", createdAt: "2026-11-27T08:00:00Z" },
+        { id: "p7", userId: "u1", modulId: "m2", statusSelesai: true, tanggalSelesai: "2026-11-28", createdAt: "2026-11-28T08:30:00Z" }
+      ],
+      HasilKuis: [
+        { id: "h1", userId: "u2", modulId: "m1", skor: 100, jumlahBenar: 2, totalSoal: 2, tanggalKerja: "2026-11-25", createdAt: "2026-11-25T10:30:00Z" },
+        { id: "h2", userId: "u2", modulId: "m2", skor: 100, jumlahBenar: 1, totalSoal: 1, tanggalKerja: "2026-11-26", createdAt: "2026-11-26T11:30:00Z" },
+        { id: "h3", userId: "u3", modulId: "m1", skor: 50, jumlahBenar: 1, totalSoal: 2, tanggalKerja: "2026-11-26", createdAt: "2026-11-26T09:45:00Z" },
+        { id: "h4", userId: "u1", modulId: "m1", skor: 100, jumlahBenar: 2, totalSoal: 2, tanggalKerja: "2026-11-28", createdAt: "2026-11-28T09:00:00Z" }
+      ]
+    };
+
+    // ==================== FUNGSI API TUNGGAL ====================
+    async function api(action, data = {}) {
+      const token = localStorage.getItem(TOKEN_KEY) || "";
+
+      if (PREVIEW_MODE) {
+        return mockApiHandler(action, data, token);
+      }
+
+      try {
+        const res = await fetch(APP_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action, token, data })
+        });
+        const json = await res.json();
+        if (json.status === "error") {
+          if (json.code === "SESSION_EXPIRED") {
+            localStorage.removeItem(TOKEN_KEY);
+            currentUser = null;
+            showLoginView();
+            showToast("Sesi berakhir, silakan masuk kembali.", "error");
+            return null;
+          }
+          throw new Error(json.message || "Terjadi kesalahan pada server.");
+        }
+        return json.data;
+      } catch (err) {
+        showToast(err.message || "Gagal terhubung ke server.", "error");
+        throw err;
+      }
+    }
+
+    // Simulasi Backend Lengkap saat PREVIEW_MODE = true
+    function mockApiHandler(action, data, token) {
+      return new Promise((resolve, reject) => {
+        setTimeout(() => {
+          try {
+            if (action === "login") {
+              const user = mockDb.Users.find(
+                u => u.username.toLowerCase() === String(data.username || "").trim().toLowerCase() &&
+                     u.password === String(data.password || "")
+              );
+              if (!user) return reject(new Error("Username atau password salah."));
+              if (!user.aktif) return reject(new Error("Akun Anda sedang dinonaktifkan."));
+              const fakeToken = "mock_" + user.id;
+              return resolve({
+                token: fakeToken,
+                user: { id: user.id, username: user.username, nama: user.nama, role: user.role }
+              });
+            }
+
+            if (action === "logout") {
+              return resolve({ ok: true });
+            }
+
+            // Validasi token sesi
+            const userIdFromToken = token.replace("mock_", "");
+            const sessionUser = mockDb.Users.find(u => u.id === userIdFromToken);
+            if (!sessionUser) {
+              localStorage.removeItem(TOKEN_KEY);
+              currentUser = null;
+              showLoginView();
+              return resolve(null);
+            }
+
+            if (action === "changePassword") {
+              if (sessionUser.password !== data.passwordLama) {
+                return reject(new Error("Password lama tidak sesuai."));
+              }
+              sessionUser.password = data.passwordBaru;
+              return resolve({ ok: true });
+            }
+
+            if (action === "getInitialData") {
+              return resolve({
+                Users: mockDb.Users.map(({ password, ...rest }) => rest),
+                ModulISO: [...mockDb.ModulISO],
+                SoalKuis: [...mockDb.SoalKuis],
+                ProgresBelajar: [...mockDb.ProgresBelajar],
+                HasilKuis: [...mockDb.HasilKuis]
+              });
+            }
+
+            // CRUD Generic untuk mockDb
+            const nowISO = new Date().toISOString();
+            const matchCreate = action.match(/^create(.+)$/);
+            const matchUpdate = action.match(/^update(.+)$/);
+            const matchDelete = action.match(/^delete(.+)$/);
+
+            if (matchCreate) {
+              const sheet = matchCreate[1];
+              const newId = sheet.toLowerCase().slice(0, 2) + "_" + Date.now();
+              const row = { id: newId, ...data, createdAt: nowISO };
+              if (sheet === "ProgresBelajar" || sheet === "HasilKuis") {
+                row.userId = sessionUser.id;
+              }
+              mockDb[sheet].push(row);
+              const { password, ...safeRow } = row;
+              return resolve(safeRow);
+            }
+
+            if (matchUpdate) {
+              const sheet = matchUpdate[1];
+              const idx = mockDb[sheet].findIndex(item => item.id === data.id);
+              if (idx === -1) return reject(new Error("Data tidak ditemukan."));
+              mockDb[sheet][idx] = { ...mockDb[sheet][idx], ...data };
+              const { password, ...safeRow } = mockDb[sheet][idx];
+              return resolve(safeRow);
+            }
+
+            if (matchDelete) {
+              const sheet = matchDelete[1];
+              mockDb[sheet] = mockDb[sheet].filter(item => item.id !== data.id);
+              return resolve({ id: data.id });
+            }
+
+            return reject(new Error("Aksi tidak dikenal: " + action));
+          } catch (e) {
+            reject(e);
+          }
+        }, 200);
+      });
+    }
+
+    // ==================== HELPER UI ====================
+    function showLoader(show, text = "Memuat data...") {
+      const el = document.getElementById("global-loader");
+      document.getElementById("loader-text").textContent = text;
+      el.classList.toggle("hidden", !show);
+    }
+
+    function showToast(message, type = "success") {
+      const container = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+      const isErr = type === "error";
+      toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl shadow-lg border text-xs font-semibold transition-all duration-300 ${
+        isErr ? "bg-rose-600 text-white border-rose-500" : "bg-slate-900 text-white border-slate-800"
+      }`;
+      toast.innerHTML = `
+        <i class="ph-fill ${isErr ? "ph-warning-circle text-rose-200" : "ph-check-circle text-emerald-400"} text-base"></i>
+        <span>${escapeHtml(message)}</span>
+      `;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transform = "translateY(-8px)";
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function getTodayLocal() {
+      return new Date().toLocaleDateString("sv-SE");
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.remove("hidden");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add("hidden");
+    }
+
+    // ==================== AUTENTIKASI & INISIALISASI ====================
+    function showLoginView() {
+      document.getElementById("login-view").classList.remove("hidden");
+      document.getElementById("app-view").classList.add("hidden");
+      if (!PREVIEW_MODE) {
+        document.getElementById("preview-hint").classList.add("hidden");
+      }
+    }
+
+    function showAppView() {
+      document.getElementById("login-view").classList.add("hidden");
+      document.getElementById("app-view").classList.remove("hidden");
+    }
+
+    async function bootstrapApp() {
+      const token = localStorage.getItem(TOKEN_KEY);
+      if (!token) {
+        showLoginView();
+        return;
+      }
+      showLoader(true, "Menyiapkan ruang belajar...");
+      try {
+        const initData = await api("getInitialData");
+        if (!initData) return;
+        store = initData;
+
+        // Tentukan user aktif dari token
+        if (PREVIEW_MODE) {
+          const uid = token.replace("mock_", "");
+          currentUser = store.Users.find(u => u.id === uid) || store.Users[0];
+        } else {
+          const savedUser = JSON.parse(localStorage.getItem(TOKEN_KEY + "_user") || "null");
+          currentUser = savedUser || store.Users[0];
+        }
+
+        if (!currentUser) {
+          localStorage.removeItem(TOKEN_KEY);
+          showLoginView();
+          return;
+        }
+
+        setupUserUI();
+        showAppView();
+        renderAll();
+      } catch (e) {
+        showLoginView();
+      } finally {
+        showLoader(false);
+      }
+    }
+
+    document.getElementById("login-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const username = document.getElementById("login-username").value.trim();
+      const password = document.getElementById("login-password").value;
+      if (!username || !password) return;
+
+      showLoader(true, "Memeriksa akun...");
+      try {
+        const res = await api("login", { username, password });
+        if (!res) return;
+        localStorage.setItem(TOKEN_KEY, res.token);
+        localStorage.setItem(TOKEN_KEY + "_user", JSON.stringify(res.user));
+        currentUser = res.user;
+        const initData = await api("getInitialData");
+        if (initData) store = initData;
+        setupUserUI();
+        showAppView();
+        renderAll();
+        showToast("Selamat datang, " + currentUser.nama + "!");
+      } catch (err) {
+        // Error sudah ditampilkan oleh api()
+      } finally {
+        showLoader(false);
+      }
+    });
+
+    async function handleLogout() {
+      showLoader(true, "Keluar dari sesi...");
+      try {
+        await api("logout");
+      } catch (e) {}
+      localStorage.removeItem(TOKEN_KEY);
+      localStorage.removeItem(TOKEN_KEY + "_user");
+      currentUser = null;
+      showLoader(false);
+      showLoginView();
+      showToast("Berhasil keluar.");
+    }
+
+    function setupUserUI() {
+      const isAdmin = currentUser.role === "admin";
+      document.getElementById("admin-nav-section").classList.toggle("hidden", !isAdmin);
+
+      const firstName = currentUser.nama.split(" ")[0];
+      document.getElementById("welcome-name").textContent = firstName;
+      document.getElementById("sidebar-user-name").textContent = currentUser.nama;
+      document.getElementById("sidebar-user-role").textContent = isAdmin ? "Admin / Trainer" : "Peserta ISO";
+      document.getElementById("sidebar-avatar").textContent = firstName.charAt(0).toUpperCase();
+
+      document.getElementById("profile-modal-avatar").textContent = firstName.charAt(0).toUpperCase();
+      document.getElementById("profile-modal-name").textContent = currentUser.nama;
+      document.getElementById("profile-modal-username").textContent = "@" + currentUser.username + " • " + (isAdmin ? "Admin" : "Peserta");
+    }
+
+    // ==================== NAVIGASI TAB & DRAWER ====================
+    function switchTab(tabName) {
+      activeTab = tabName;
+      document.querySelectorAll(".tab-section").forEach(sec => sec.classList.add("hidden"));
+      const target = document.getElementById("tab-" + tabName);
+      if (target) target.classList.remove("hidden");
+
+      document.querySelectorAll(".nav-item").forEach(btn => {
+        const isActive = btn.dataset.tab === tabName;
+        btn.className = `nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer ${
+          isActive
+            ? "bg-blue-50 text-brand-600 shadow-2xs"
+            : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+        }`;
+      });
+
+      // Tutup drawer mobile jika terbuka
+      document.getElementById("left-sidebar").classList.add("-translate-x-full");
+      document.getElementById("mobile-drawer-backdrop").classList.add("hidden");
+    }
+
+    document.querySelectorAll(".nav-item").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    document.getElementById("mobile-menu-btn").addEventListener("click", () => {
+      document.getElementById("left-sidebar").classList.remove("-translate-x-full");
+      document.getElementById("mobile-drawer-backdrop").classList.remove("hidden");
+    });
+
+    document.getElementById("close-mobile-menu").addEventListener("click", () => {
+      document.getElementById("left-sidebar").classList.add("-translate-x-full");
+      document.getElementById("mobile-drawer-backdrop").classList.add("hidden");
+    });
+
+    document.getElementById("mobile-drawer-backdrop").addEventListener("click", () => {
+      document.getElementById("left-sidebar").classList.add("-translate-x-full");
+      document.getElementById("mobile-drawer-backdrop").classList.add("hidden");
+    });
+
+    // Pencarian global & filter
+    document.getElementById("global-search").addEventListener("input", (e) => {
+      searchKeyword = e.target.value.toLowerCase().trim();
+      if (searchKeyword && activeTab === "beranda") {
+        switchTab("modul");
+      }
+      renderModulGrid();
+      renderQuizList();
+    });
+
+    document.getElementById("filter-kategori").addEventListener("change", renderModulGrid);
+    document.getElementById("filter-status").addEventListener("change", renderModulGrid);
+
+    // ==================== KALKULASI PROGRES & POIN ====================
+    function getSortedModules() {
+      return [...store.ModulISO].sort((a, b) => Number(a.urutan || 0) - Number(b.urutan || 0));
+    }
+
+    function getUserCompletedModuleIds(userId) {
+      const done = store.ProgresBelajar.filter(p => p.userId === userId && (p.statusSelesai === true || p.statusSelesai === "true"));
+      return new Set(done.map(p => p.modulId));
+    }
+
+    function getUserStats(userId) {
+      const modules = getSortedModules();
+      const completedSet = getUserCompletedModuleIds(userId);
+      const totalModules = modules.length;
+      const completedCount = modules.filter(m => completedSet.has(m.id)).length;
+      const percent = totalModules > 0 ? Math.round((completedCount / totalModules) * 100) : 0;
+
+      // Skor terbaik per modul untuk poin & rata-rata
+      const userQuizzes = store.HasilKuis.filter(h => h.userId === userId);
+      const bestScoreByModule = {};
+      userQuizzes.forEach(h => {
+        const s = Number(h.skor || 0);
+        if (bestScoreByModule[h.modulId] === undefined || s > bestScoreByModule[h.modulId]) {
+          bestScoreByModule[h.modulId] = s;
+        }
+      });
+
+      const bestScores = Object.values(bestScoreByModule);
+      const quizPoints = bestScores.reduce((acc, s) => acc + s, 0);
+      const totalPoints = (completedCount * 50) + quizPoints;
+      const avgScore = bestScores.length > 0
+        ? Math.round(bestScores.reduce((a, b) => a + b, 0) / bestScores.length)
+        : 0;
+
+      // Hitung streak hari belajar unik
+      const dates = new Set([
+        ...store.ProgresBelajar.filter(p => p.userId === userId).map(p => p.tanggalSelesai),
+        ...userQuizzes.map(h => h.tanggalKerja)
+      ]);
+
+      return {
+        totalModules,
+        completedCount,
+        percent,
+        totalPoints,
+        avgScore,
+        streakDays: dates.size,
+        isGraduated: totalModules > 0 && completedCount >= totalModules
+      };
+    }
+
+    // ==================== RENDER SEMUA KOMPONEN ====================
+    function renderAll() {
+      switchTab(activeTab);
+      renderRightPanel();
+      renderBeranda();
+      renderModulGrid();
+      renderQuizList();
+      renderQuizHistory();
+      renderSertifikat();
+      if (currentUser.role === "admin") {
+        renderAdminPanel();
+      }
+    }
+
+    function renderRightPanel() {
+      const stats = getUserStats(currentUser.id);
+      document.getElementById("top-streak-count").textContent = stats.streakDays + " Hari";
+      document.getElementById("top-points-count").textContent = stats.totalPoints + " Poin";
+      document.getElementById("mobile-streak-badge").innerHTML = `<i class="ph-fill ph-flame"></i> ${stats.streakDays}`;
+      document.getElementById("mobile-points-badge").innerHTML = `<i class="ph-fill ph-diamond"></i> ${stats.totalPoints}`;
+
+      // Lingkaran progres
+      const circumference = 201;
+      const offset = circumference - (stats.percent / 100) * circumference;
+      document.getElementById("daily-ring").style.strokeDashoffset = offset;
+      document.getElementById("ring-percent").textContent = stats.percent + "%";
+
+      document.getElementById("goal-headline").textContent =
+        stats.isGraduated ? "Kurikulum Tuntas! 🎉" : stats.completedCount > 0 ? "Progres Bagus!" : "Ayo Mulai!";
+      document.getElementById("goal-subtext").textContent =
+        `${stats.completedCount} dari ${stats.totalModules} modul selesai dipelajari.`;
+
+      // Progress bar sertifikat di sidebar & panel kanan
+      document.getElementById("right-cert-bar").style.width = stats.percent + "%";
+      document.getElementById("right-cert-progress-text").textContent =
+        stats.isGraduated ? "Sertifikat PDF siap diunduh!" : `${stats.completedCount}/${stats.totalModules} modul selesai`;
+      document.getElementById("sidebar-cert-desc").textContent =
+        stats.isGraduated ? "Selamat! Kamu berhak mencetak sertifikat kelulusan PDF." : `Selesaikan ${stats.totalModules - stats.completedCount} modul lagi untuk sertifikat PDF.`;
+
+      // Indikator 7 hari
+      const days = ["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"];
+      const activeCount = Math.min(7, Math.max(1, stats.streakDays));
+      document.getElementById("week-dots").innerHTML = days.map((d, i) => {
+        const done = i < activeCount && stats.streakDays > 0;
+        return `
+          <div class="flex flex-col items-center gap-1">
+            <div class="w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-bold ${
+              done ? "bg-brand-600 text-white" : "bg-slate-200/70 text-slate-400"
+            }">
+              ${done ? '<i class="ph-bold ph-check"></i>' : ""}
+            </div>
+            <span class="text-[10px] font-medium text-slate-500">${d}</span>
+          </div>
+        `;
+      }).join("");
+
+      // Papan Peringkat (Leaderboard)
+      const ranked = store.Users
+        .filter(u => u.aktif !== false && u.aktif !== "false")
+        .map(u => ({
+          ...u,
+          points: getUserStats(u.id).totalPoints
+        }))
+        .sort((a, b) => b.points - a.points)
+        .slice(0, 5);
+
+      const rankColors = [
+        "bg-amber-400 text-white",
+        "bg-slate-300 text-slate-800",
+        "bg-amber-600 text-white",
+        "bg-slate-100 text-slate-500",
+        "bg-slate-100 text-slate-500"
+      ];
+
+      document.getElementById("leaderboard-list").innerHTML = ranked.map((u, idx) => {
+        const isMe = u.id === currentUser.id;
+        return `
+          <div class="flex items-center justify-between gap-2.5 p-2 rounded-2xl ${isMe ? "bg-blue-50/90 border border-blue-100" : "bg-white"}">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-6 h-6 rounded-full text-[11px] font-extrabold flex items-center justify-center shrink-0 ${rankColors[idx]}">
+                ${idx + 1}
+              </span>
+              <div class="w-7 h-7 rounded-full bg-brand-100 text-brand-700 font-bold text-xs flex items-center justify-center shrink-0">
+                ${escapeHtml(u.nama.charAt(0).toUpperCase())}
+              </div>
+              <span class="text-xs font-semibold truncate ${isMe ? "text-brand-700" : "text-slate-700"}">
+                ${escapeHtml(isMe ? u.nama.split(" ")[0] + " (Kamu)" : u.nama.split(" ")[0])}
+              </span>
+            </div>
+            <span class="text-xs font-bold text-slate-600 shrink-0">${u.points} pt</span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderBeranda() {
+      const modules = getSortedModules();
+      const completedSet = getUserCompletedModuleIds(currentUser.id);
+
+      // Cari modul pertama yang belum selesai
+      const nextMod = modules.find(m => !completedSet.has(m.id)) || modules[0];
+      const continueBtn = document.getElementById("btn-continue-learning");
+      const continueCard = document.getElementById("continue-module-card");
+
+      if (!nextMod) {
+        continueCard.innerHTML = `<p class="text-xs text-slate-500">Belum ada modul tersedia.</p>`;
+        continueBtn.onclick = () => switchTab("modul");
+      } else {
+        const isDone = completedSet.has(nextMod.id);
+        continueBtn.onclick = () => openBacaModul(nextMod.id);
+        continueCard.innerHTML = `
+          <div class="flex items-center gap-4 min-w-0">
+            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-600 text-white flex flex-col items-center justify-center shrink-0 shadow-xs">
+              <i class="ph-fill ph-book-bookmark text-2xl"></i>
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="text-[11px] font-bold text-brand-600 uppercase">${escapeHtml(nextMod.kodeKlausul)}</span>
+                <span class="text-slate-300">•</span>
+                <span class="text-[11px] text-slate-500">${nextMod.durasiMenit} menit baca</span>
+              </div>
+              <h3 class="font-display font-bold text-sm sm:text-base text-slate-900 truncate mt-0.5">${escapeHtml(nextMod.judul)}</h3>
+              <div class="flex items-center gap-3 mt-2">
+                <div class="w-36 sm:w-48 h-2 bg-slate-100 rounded-full overflow-hidden">
+                  <div class="h-full bg-brand-600 rounded-full" style="width: ${isDone ? 100 : 35}%"></div>
+                </div>
+                <span class="text-xs font-bold text-slate-600">${isDone ? "100% Selesai" : "Siap Dipelajari"}</span>
+              </div>
+            </div>
+          </div>
+          <button onclick="openBacaModul('${nextMod.id}')"
+            class="px-5 py-2.5 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 shrink-0 shadow-xs cursor-pointer">
+            <i class="ph-fill ph-play"></i> <span>${isDone ? "Baca Ulang" : "Mulai Belajar"}</span>
+          </button>
+        `;
+      }
+
+      // 4 Kartu Kategori Pilar ISO 9001:2026
+      const categories = [
+        { key: "Konteks & Kepemimpinan", title: "Konteks & Budaya", sub: "Klausul 4–5", bg: "bg-purple-50 border-purple-100", iconBg: "bg-purple-500", icon: "ph-buildings" },
+        { key: "Perencanaan & Risiko", title: "Risiko & Peluang", sub: "Klausul 6", bg: "bg-rose-50 border-rose-100", iconBg: "bg-rose-500", icon: "ph-shield-warning" },
+        { key: "Dukungan & Operasi", title: "Dukungan & Operasi", sub: "Klausul 7–8", bg: "bg-emerald-50 border-emerald-100", iconBg: "bg-emerald-500", icon: "ph-gear-six" },
+        { key: "Evaluasi & Peningkatan", title: "Audit & Peningkatan", sub: "Klausul 9–10", bg: "bg-amber-50 border-amber-100", iconBg: "bg-amber-500", icon: "ph-chart-line-up" }
+      ];
+
+      document.getElementById("category-cards").innerHTML = categories.map(cat => {
+        const count = modules.filter(m => m.kategori === cat.key).length;
+        return `
+          <button onclick="filterByCategory('${cat.key}')"
+            class="text-left p-4 rounded-2xl border ${cat.bg} hover:shadow-xs transition flex items-center gap-3 cursor-pointer">
+            <div class="w-10 h-10 rounded-xl ${cat.iconBg} text-white flex items-center justify-center shrink-0 shadow-2xs">
+              <i class="ph-fill ${cat.icon} text-xl"></i>
+            </div>
+            <div class="min-w-0">
+              <div class="font-display font-bold text-xs text-slate-900 truncate">${cat.title}</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">${cat.sub} • ${count} modul</div>
+            </div>
+          </button>
+        `;
+      }).join("");
+
+      // 4 Modul Terbaru di Beranda
+      document.getElementById("home-module-list").innerHTML = modules.slice(0, 4).map(m => renderModulCardHTML(m, completedSet.has(m.id))).join("");
+    }
+
+    function filterByCategory(catKey) {
+      document.getElementById("filter-kategori").value = catKey;
+      switchTab("modul");
+      renderModulGrid();
+    }
+
+    function renderModulCardHTML(m, isDone) {
+      const hasSOP = Boolean(m.lampiranSOP);
+      const hasVideo = Boolean(m.linkVideo);
+      return `
+        <div class="bg-white rounded-3xl p-5 border border-slate-100 shadow-xs hover:border-blue-200 transition flex flex-col justify-between gap-4">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span class="px-2.5 py-1 rounded-lg bg-blue-50 text-brand-700 font-display font-bold text-xs">
+                ${escapeHtml(m.kodeKlausul)}
+              </span>
+              ${isDone
+                ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-bold"><i class="ph-fill ph-check-circle"></i> Selesai</span>`
+                : `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-100 text-slate-500 text-[11px] font-semibold"><i class="ph ph-clock"></i> ${m.durasiMenit} mnt</span>`
+              }
+            </div>
+            <h3 class="font-display font-bold text-base text-slate-900 leading-snug">${escapeHtml(m.judul)}</h3>
+            <p class="text-xs text-slate-500 mt-1.5 line-clamp-2 leading-relaxed">${escapeHtml(m.ringkasan)}</p>
+          </div>
+
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5">
+              ${hasSOP ? `<span title="Tersedia Lampiran SOP" class="px-2 py-1 rounded-lg bg-amber-50 text-amber-700 text-[11px] font-semibold inline-flex items-center gap-1"><i class="ph-fill ph-file-doc"></i> SOP</span>` : ""}
+              ${hasVideo ? `<span title="Tersedia Video" class="px-2 py-1 rounded-lg bg-purple-50 text-purple-700 text-[11px] font-semibold inline-flex items-center gap-1"><i class="ph-fill ph-video-camera"></i> Video</span>` : ""}
+            </div>
+            <button onclick="openBacaModul('${m.id}')"
+              class="px-4 py-2 rounded-xl ${isDone ? "bg-slate-100 hover:bg-slate-200 text-slate-700" : "bg-brand-600 hover:bg-brand-700 text-white"} text-xs font-semibold transition cursor-pointer">
+              ${isDone ? "Buka Materi" : "Pelajari"}
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderModulGrid() {
+      const modules = getSortedModules();
+      const completedSet = getUserCompletedModuleIds(currentUser.id);
+      const catFilter = document.getElementById("filter-kategori").value;
+      const statusFilter = document.getElementById("filter-status").value;
+
+      const filtered = modules.filter(m => {
+        const isDone = completedSet.has(m.id);
+        if (catFilter !== "semua" && m.kategori !== catFilter) return false;
+        if (statusFilter === "selesai" && !isDone) return false;
+        if (statusFilter === "belum" && isDone) return false;
+        if (searchKeyword) {
+          const hay = (m.kodeKlausul + " " + m.judul + " " + m.ringkasan + " " + m.kategori).toLowerCase();
+          if (!hay.includes(searchKeyword)) return false;
+        }
+        return true;
+      });
+
+      const container = document.getElementById("modul-grid");
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full bg-white rounded-3xl p-10 text-center border border-slate-100">
+            <i class="ph ph-books text-4xl text-slate-300"></i>
+            <p class="text-sm font-semibold text-slate-700 mt-2">Tidak ada modul yang sesuai filter</p>
+            <p class="text-xs text-slate-400 mt-1">Coba ubah kata kunci pencarian atau filter kategori.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(m => renderModulCardHTML(m, completedSet.has(m.id))).join("");
+    }
+
+    // ==================== BACA MODUL & TANDAI SELESAI ====================
+    function openBacaModul(modulId) {
+      const m = store.ModulISO.find(item => item.id === modulId);
+      if (!m) return;
+      activeModulId = modulId;
+
+      document.getElementById("read-kode-badge").textContent = m.kodeKlausul;
+      document.getElementById("read-judul").textContent = m.judul;
+      document.getElementById("read-kategori").textContent = m.kategori;
+      document.getElementById("read-durasi").textContent = m.durasiMenit + " menit baca";
+      document.getElementById("read-ringkasan").textContent = m.ringkasan;
+      document.getElementById("read-isi-materi").textContent = m.isiMateri;
+
+      // Lampiran SOP (Gambar / Dokumen Google Drive)
+      const sopBox = document.getElementById("read-lampiran-sop");
+      if (m.lampiranSOP) {
+        sopBox.classList.remove("hidden");
+        sopBox.innerHTML = `
+          <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-700 inline-flex items-center gap-1.5">
+                <i class="ph-fill ph-google-drive-logo text-brand-600 text-base"></i> Lampiran Dokumen / Diagram SOP
+              </span>
+              <a href="${escapeHtml(m.lampiranSOP)}" target="_blank" rel="noopener"
+                class="text-xs font-semibold text-brand-600 hover:underline inline-flex items-center gap-1">
+                Buka Penuh <i class="ph-bold ph-arrow-square-out"></i>
+              </a>
+            </div>
+            <img src="${escapeHtml(m.lampiranSOP)}" alt="Lampiran SOP"
+              onerror="this.style.display='none'"
+              class="w-full max-h-56 object-cover rounded-xl border border-slate-200" />
+          </div>
+        `;
+      } else {
+        sopBox.classList.add("hidden");
+      }
+
+      // Video Pembelajaran
+      const vidBox = document.getElementById("read-video-link");
+      if (m.linkVideo) {
+        vidBox.classList.remove("hidden");
+        vidBox.innerHTML = `
+          <a href="${escapeHtml(m.linkVideo)}" target="_blank" rel="noopener"
+            class="flex items-center justify-between p-3.5 rounded-2xl bg-purple-50 border border-purple-100 text-purple-800 hover:bg-purple-100/70 transition">
+            <div class="flex items-center gap-2.5">
+              <i class="ph-fill ph-play-circle text-2xl text-purple-600"></i>
+              <div>
+                <div class="text-xs font-bold">Video Penjelasan Materi</div>
+                <div class="text-[11px] text-purple-600 truncate max-w-xs">${escapeHtml(m.linkVideo)}</div>
+              </div>
+            </div>
+            <i class="ph-bold ph-arrow-up-right"></i>
+          </a>
+        `;
+      } else {
+        vidBox.classList.add("hidden");
+      }
+
+      // Status tombol selesai
+      const completedSet = getUserCompletedModuleIds(currentUser.id);
+      const isDone = completedSet.has(m.id);
+      const btnDone = document.getElementById("btn-mark-complete");
+      if (isDone) {
+        btnDone.className = "px-5 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-default";
+        btnDone.innerHTML = `<i class="ph-fill ph-check-circle"></i> <span>Sudah Selesai</span>`;
+        btnDone.onclick = null;
+      } else {
+        btnDone.className = "px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold inline-flex items-center gap-1.5 shadow-xs cursor-pointer";
+        btnDone.innerHTML = `<i class="ph-bold ph-check-circle"></i> <span>Tandai Modul Selesai</span>`;
+        btnDone.onclick = () => markModuleComplete(m.id);
+      }
+
+      document.getElementById("btn-start-module-quiz").onclick = () => {
+        closeModal("modal-baca-modul");
+        startQuizForModule(m.id);
+      };
+
+      openModal("modal-baca-modul");
+    }
+
+    async function markModuleComplete(modulId) {
+      showLoader(true, "Menyimpan progres belajar...");
+      try {
+        const created = await api("createProgresBelajar", {
+          modulId,
+          statusSelesai: true,
+          tanggalSelesai: getTodayLocal()
+        });
+        if (created) {
+          store.ProgresBelajar.push(created);
+          renderAll();
+          openBacaModul(modulId);
+          showToast("Modul ditandai selesai! +50 Poin");
+        }
+      } catch (e) {
+      } finally {
+        showLoader(false);
+      }
+    }
+
+    // ==================== KUIS & EVALUASI ====================
+    function renderQuizList() {
+      const modules = getSortedModules();
+      const userQuizzes = store.HasilKuis.filter(h => h.userId === currentUser.id);
+
+      document.getElementById("quiz-list-container").innerHTML = modules.map(m => {
+        const questions = store.SoalKuis.filter(s => s.modulId === m.id);
+        const attempts = userQuizzes.filter(h => h.modulId === m.id);
+        const bestScore = attempts.length > 0 ? Math.max(...attempts.map(a => Number(a.skor || 0))) : null;
+
+        return `
+          <div class="bg-white rounded-3xl p-5 border border-slate-100 shadow-xs flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 font-display font-bold text-xs">
+                  Kuis ${escapeHtml(m.kodeKlausul)}
+                </span>
+                ${bestScore !== null
+                  ? `<span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-bold">Skor Terbaik: ${bestScore}</span>`
+                  : `<span class="text-[11px] font-medium text-slate-400">Belum dikerjakan</span>`
+                }
+              </div>
+              <h3 class="font-display font-bold text-base text-slate-900">${escapeHtml(m.judul)}</h3>
+              <p class="text-xs text-slate-500 mt-1">${questions.length} soal pilihan ganda • Nilai kelulusan min. 70</p>
+            </div>
+            <button onclick="startQuizForModule('${m.id}')"
+              ${questions.length === 0 ? "disabled" : ""}
+              class="w-full py-2.5 px-4 rounded-xl text-xs font-semibold transition cursor-pointer ${
+                questions.length === 0
+                  ? "bg-slate-100 text-slate-400 cursor-not-allowed"
+                  : "bg-brand-600 hover:bg-brand-700 text-white shadow-2xs"
+              }">
+              ${questions.length === 0 ? "Belum Ada Soal" : bestScore !== null ? "Ulangi Kuis" : "Mulai Kuis Sekarang"}
+            </button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function startQuizForModule(modulId) {
+      const m = store.ModulISO.find(item => item.id === modulId);
+      const questions = store.SoalKuis.filter(s => s.modulId === modulId);
+      if (!m || questions.length === 0) {
+        showToast("Belum ada soal kuis untuk modul ini.", "error");
+        return;
+      }
+
+      activeQuizModulId = modulId;
+      document.getElementById("quiz-modal-title").textContent = `Kuis ${m.kodeKlausul}: ${m.judul}`;
+      document.getElementById("quiz-question-count").textContent = `${questions.length} Pertanyaan Pilihan Ganda`;
+
+      document.getElementById("quiz-questions-wrapper").innerHTML = questions.map((q, idx) => `
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/70 space-y-3">
+          <div class="text-xs sm:text-sm font-bold text-slate-800">
+            ${idx + 1}. ${escapeHtml(q.pertanyaan)}
+          </div>
+          <div class="space-y-2">
+            ${["A", "B", "C", "D"].map(opt => `
+              <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-white border border-slate-200 hover:border-brand-400 cursor-pointer text-xs text-slate-700">
+                <input type="radio" name="q_${q.id}" value="${opt}" required class="mt-0.5 text-brand-600 focus:ring-brand-500" />
+                <span><strong class="text-slate-900">${opt}.</strong> ${escapeHtml(q["opsi" + opt])}</span>
+              </label>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+
+      openModal("modal-kerjakan-kuis");
+    }
+
+    document.getElementById("quiz-submit-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const questions = store.SoalKuis.filter(s => s.modulId === activeQuizModulId);
+      if (questions.length === 0) return;
+
+      let jumlahBenar = 0;
+      questions.forEach(q => {
+        const selected = document.querySelector(`input[name="q_${q.id}"]:checked`);
+        if (selected && selected.value === q.kunciJawaban) {
+          jumlahBenar++;
+        }
+      });
+
+      const totalSoal = questions.length;
+      const skor = Math.round((jumlahBenar / totalSoal) * 100);
+
+      showLoader(true, "Menghitung skor evaluasi...");
+      try {
+        const created = await api("createHasilKuis", {
+          modulId: activeQuizModulId,
+          skor,
+          jumlahBenar,
+          totalSoal,
+          tanggalKerja: getTodayLocal()
+        });
+        if (created) {
+          store.HasilKuis.push(created);
+          closeModal("modal-kerjakan-kuis");
+          renderAll();
+          showToast(`Kuis selesai! Skor kamu: ${skor} (${jumlahBenar}/${totalSoal} benar)`);
+        }
+      } catch (err) {
+      } finally {
+        showLoader(false);
+      }
+    });
+
+    function renderQuizHistory() {
+      const isAdmin = currentUser.role === "admin";
+      const list = isAdmin
+        ? [...store.HasilKuis].reverse()
+        : store.HasilKuis.filter(h => h.userId === currentUser.id).reverse();
+
+      const container = document.getElementById("quiz-history-list");
+      if (list.length === 0) {
+        container.innerHTML = `<p class="text-xs text-slate-400 py-3">Belum ada riwayat pengerjaan kuis.</p>`;
+        return;
+      }
+
+      container.innerHTML = list.map(h => {
+        const m = store.ModulISO.find(mod => mod.id === h.modulId);
+        const u = store.Users.find(usr => usr.id === h.userId);
+        const passed = Number(h.skor) >= 70;
+        return `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
+            <div>
+              <div class="text-xs font-bold text-slate-800">
+                ${m ? escapeHtml(m.kodeKlausul + " — " + m.judul) : "Modul ISO 9001:2026"}
+              </div>
+              <div class="text-[11px] text-slate-500 mt-0.5">
+                ${isAdmin && u ? `Peserta: <strong>${escapeHtml(u.nama)}</strong> • ` : ""}
+                Tanggal: ${escapeHtml(h.tanggalKerja)} • Benar ${h.jumlahBenar}/${h.totalSoal}
+              </div>
+            </div>
+            <span class="self-start sm:self-center px-3 py-1 rounded-full text-xs font-extrabold ${
+              passed ? "bg-emerald-100 text-emerald-700" : "bg-amber-100 text-amber-700"
+            }">
+              Skor: ${h.skor}
+            </span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // ==================== SERTIFIKAT KELULUSAN & CETAK PDF ====================
+    function renderSertifikat() {
+      const stats = getUserStats(currentUser.id);
+      const banner = document.getElementById("cert-requirement-banner");
+      const btnPdf = document.getElementById("btn-download-pdf");
+
+      document.getElementById("cert-recipient-name").textContent = currentUser.nama;
+      document.getElementById("cert-avg-score").textContent = stats.avgScore > 0 ? stats.avgScore : "100";
+      document.getElementById("cert-number").textContent = `QT-ISO2026-${currentUser.id.toUpperCase()}`;
+
+      const todayFormatted = new Date().toLocaleDateString("id-ID", {
+        day: "numeric", month: "long", year: "numeric"
+      });
+      document.getElementById("cert-date").textContent = todayFormatted;
+
+      if (stats.isGraduated) {
+        btnPdf.classList.remove("hidden");
+        banner.innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
+                <i class="ph-fill ph-seal-check text-2xl"></i>
+              </div>
+              <div>
+                <h3 class="font-display font-bold text-sm text-emerald-800">Selamat! Kamu Lulus Seluruh Modul ISO 9001:2026</h3>
+                <p class="text-xs text-slate-600 mt-0.5">Sertifikat kelulusan resmi kamu sudah aktif dan siap diunduh dalam format PDF.</p>
+              </div>
+            </div>
+          </div>
+        `;
+      } else {
+        btnPdf.classList.add("hidden");
+        banner.innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+                <i class="ph-fill ph-lock-key text-2xl"></i>
+              </div>
+              <div>
+                <h3 class="font-display font-bold text-sm text-slate-900">Sertifikat Masih Terkunci (${stats.completedCount}/${stats.totalModules} Modul Selesai)</h3>
+                <p class="text-xs text-slate-500 mt-0.5">Tuntaskan ${stats.totalModules - stats.completedCount} modul tersisa di menu Kurikulum Modul untuk membuka tombol cetak PDF.</p>
+              </div>
+            </div>
+            <button onclick="switchTab('modul')" class="px-4 py-2 rounded-xl bg-brand-600 text-white text-xs font-semibold shrink-0 cursor-pointer">
+              Lanjutkan Modul
+            </button>
+          </div>
+        `;
+      }
+    }
+
+    function downloadSertifikatPDF() {
+      const element = document.getElementById("sertifikat-print-area");
+      const filename = `Sertifikat-ISO9001-2026-${currentUser.nama.replace(/\s+/g, "-")}.pdf`;
+      showToast("Menyiapkan file PDF sertifikat...");
+
+      if (typeof html2pdf !== "undefined") {
+        const opt = {
+          margin: 10,
+          filename: filename,
+          image: { type: "jpeg", quality: 0.98 },
+          html2canvas: { scale: 2, useCORS: true },
+          jsPDF: { unit: "mm", format: "a4", orientation: "landscape" }
+        };
+        html2pdf().set(opt).from(element).save();
+      } else {
+        window.print();
+      }
+    }
+
+    // ==================== PANEL ADMIN (MODUL, DRIVE UPLOAD, SOAL, MEMBER) ====================
+    function renderAdminPanel() {
+      const modules = getSortedModules();
+
+      // Daftar Modul Admin
+      document.getElementById("admin-modul-list").innerHTML = modules.map(m => `
+        <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded bg-blue-50 text-brand-700 font-bold text-[11px]">${escapeHtml(m.kodeKlausul)}</span>
+              <span class="text-xs font-bold text-slate-900 truncate">${escapeHtml(m.judul)}</span>
+            </div>
+            <div class="text-[11px] text-slate-500 mt-1">
+              ${escapeHtml(m.kategori)} • ${m.durasiMenit} mnt • ${m.lampiranSOP ? "Ada Lampiran SOP" : "Tanpa Lampiran"}
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button onclick="openModulFormModal('${m.id}')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold cursor-pointer">Edit</button>
+            <button onclick="deleteModul('${m.id}')" class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-semibold cursor-pointer">Hapus</button>
+          </div>
+        </div>
+      `).join("") || `<p class="text-xs text-slate-400 py-2">Belum ada modul.</p>`;
+
+      // Daftar Soal Kuis Admin
+      document.getElementById("admin-soal-list").innerHTML = store.SoalKuis.map(s => {
+        const m = store.ModulISO.find(mod => mod.id === s.modulId);
+        return `
+          <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="text-[11px] font-bold text-indigo-600">${m ? escapeHtml(m.kodeKlausul) : "Modul"} • Kunci: ${escapeHtml(s.kunciJawaban)}</div>
+              <div class="text-xs font-medium text-slate-800 mt-0.5 line-clamp-1">${escapeHtml(s.pertanyaan)}</div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button onclick="openSoalFormModal('${s.id}')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold cursor-pointer">Edit</button>
+              <button onclick="deleteSoal('${s.id}')" class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-semibold cursor-pointer">Hapus</button>
+            </div>
+          </div>
+        `;
+      }).join("") || `<p class="text-xs text-slate-400 py-2">Belum ada soal kuis.</p>`;
+
+      // Daftar Member Admin
+      document.getElementById("admin-member-list").innerHTML = store.Users.map(u => {
+        const stats = getUserStats(u.id);
+        const isActive = u.aktif !== false && u.aktif !== "false";
+        return `
+          <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-full bg-brand-100 text-brand-700 font-bold text-xs flex items-center justify-center shrink-0">
+                ${escapeHtml(u.nama.charAt(0).toUpperCase())}
+              </div>
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-bold text-slate-900">${escapeHtml(u.nama)}</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${u.role === "admin" ? "bg-purple-100 text-purple-700" : "bg-blue-50 text-brand-700"}">${escapeHtml(u.role)}</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isActive ? "bg-emerald-50 text-emerald-700" : "bg-rose-50 text-rose-600"}">${isActive ? "Aktif" : "Nonaktif"}</span>
+                </div>
+                <div class="text-[11px] text-slate-500 mt-0.5">
+                  @${escapeHtml(u.username)} • Progres: ${stats.completedCount}/${stats.totalModules} modul (${stats.percent}%) • ${stats.totalPoints} Poin
+                </div>
+              </div>
+            </div>
+            <button onclick="openMemberModal('${u.id}')" class="self-start sm:self-center px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold cursor-pointer">
+              Ubah Akses
+            </button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // Upload file lampiran ke Google Drive (via dataURL yang ditangkap M-Play kolom image)
+    document.getElementById("modul-file-input").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const statusEl = document.getElementById("modul-lampiran-status");
+      statusEl.textContent = "Memproses file lampiran untuk Google Drive...";
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        document.getElementById("modul-lampiran-url").value = reader.result;
+        statusEl.innerHTML = `<span class="text-emerald-600 font-semibold">File siap diunggah ke Drive: ${escapeHtml(file.name)}</span>`;
+      };
+      reader.onerror = () => {
+        statusEl.textContent = "Gagal membaca file.";
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function openModulFormModal(editId = null) {
+      const form = document.getElementById("form-modul");
+      form.reset();
+      document.getElementById("modul-id").value = "";
+      document.getElementById("modul-lampiran-url").value = "";
+      document.getElementById("modul-lampiran-status").textContent = "Pilih gambar infografis atau dokumen SOP untuk disimpan otomatis ke Drive.";
+
+      if (editId) {
+        const m = store.ModulISO.find(item => item.id === editId);
+        if (!m) return;
+        document.getElementById("modal-modul-heading").textContent = "Edit Modul ISO 9001:2026";
+        document.getElementById("modul-id").value = m.id;
+        document.getElementById("modul-kode").value = m.kodeKlausul;
+        document.getElementById("modul-kategori").value = m.kategori;
+        document.getElementById("modul-judul").value = m.judul;
+        document.getElementById("modul-ringkasan").value = m.ringkasan;
+        document.getElementById("modul-isi").value = m.isiMateri;
+        document.getElementById("modul-lampiran-url").value = m.lampiranSOP || "";
+        if (m.lampiranSOP) {
+          document.getElementById("modul-lampiran-status").textContent = "Lampiran SOP saat ini tersimpan. Pilih file baru jika ingin mengganti.";
+        }
+        document.getElementById("modul-video").value = m.linkVideo || "";
+        document.getElementById("modul-durasi").value = m.durasiMenit;
+        document.getElementById("modul-urutan").value = m.urutan;
+      } else {
+        document.getElementById("modal-modul-heading").textContent = "Tambah Modul ISO 9001:2026";
+        document.getElementById("modul-urutan").value = store.ModulISO.length + 1;
+      }
+      openModal("modal-form-modul");
+    }
+
+    document.getElementById("form-modul").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const id = document.getElementById("modul-id").value;
+      const payload = {
+        kodeKlausul: document.getElementById("modul-kode").value.trim(),
+        judul: document.getElementById("modul-judul").value.trim(),
+        kategori: document.getElementById("modul-kategori").value,
+        ringkasan: document.getElementById("modul-ringkasan").value.trim(),
+        isiMateri: document.getElementById("modul-isi").value.trim(),
+        lampiranSOP: document.getElementById("modul-lampiran-url").value,
+        linkVideo: document.getElementById("modul-video").value.trim(),
+        durasiMenit: Number(document.getElementById("modul-durasi").value),
+        urutan: Number(document.getElementById("modul-urutan").value)
+      };
+
+      showLoader(true, "Menyimpan modul ke server...");
+      try {
+        if (id) {
+          const updated = await api("updateModulISO", { id, ...payload });
+          if (updated) {
+            const idx = store.ModulISO.findIndex(m => m.id === id);
+            if (idx !== -1) store.ModulISO[idx] = updated;
+          }
+        } else {
+          const created = await api("createModulISO", payload);
+          if (created) store.ModulISO.push(created);
+        }
+        closeModal("modal-form-modul");
+        renderAll();
+        showToast("Modul berhasil disimpan!");
+      } catch (err) {
+      } finally {
+        showLoader(false);
+      }
+    });
+
+    async function deleteModul(id) {
+      showLoader(true, "Menghapus modul...");
+      try {
+        const res = await api("deleteModulISO", { id });
+        if (res) {
+          store.ModulISO = store.ModulISO.filter(m => m.id !== id);
+          renderAll();
+          showToast("Modul dihapus.");
+        }
+      } catch (e) {
+      } finally {
+        showLoader(false);
+      }
+    }
+
+    // CRUD Soal Kuis
+    function openSoalFormModal(editId = null) {
+      const selectMod = document.getElementById("soal-modul-id");
+      selectMod.innerHTML = getSortedModules().map(m =>
+        `<option value="${m.id}">${escapeHtml(m.kodeKlausul)} — ${escapeHtml(m.judul)}</option>`
+      ).join("");
+
+      document.getElementById("form-soal").reset();
+      document.getElementById("soal-id").value = "";
+
+      if (editId) {
+        const s = store.SoalKuis.find(item => item.id === editId);
+        if (!s) return;
+        document.getElementById("modal-soal-heading").textContent = "Edit Soal Kuis";
+        document.getElementById("soal-id").value = s.id;
+        document.getElementById("soal-modul-id").value = s.modulId;
+        document.getElementById("soal-pertanyaan").value = s.pertanyaan;
+        document.getElementById("soal-opsi-a").value = s.opsiA;
+        document.getElementById("soal-opsi-b").value = s.opsiB;
+        document.getElementById("soal-opsi-c").value = s.opsiC;
+        document.getElementById("soal-opsi-d").value = s.opsiD;
+        document.getElementById("soal-kunci").value = s.kunciJawaban;
+      } else {
+        document.getElementById("modal-soal-heading").textContent = "Tambah Soal Kuis";
+      }
+      openModal("modal-form-soal");
+    }
+
+    document.getElementById("form-soal").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const id = document.getElementById("soal-id").value;
+      const payload = {
+        modulId: document.getElementById("soal-modul-id").value,
+        pertanyaan: document.getElementById("soal-pertanyaan").value.trim(),
+        opsiA: document.getElementById("soal-opsi-a").value.trim(),
+        opsiB: document.getElementById("soal-opsi-b").value.trim(),
+        opsiC: document.getElementById("soal-opsi-c").value.trim(),
+        opsiD: document.getElementById("soal-opsi-d").value.trim(),
+        kunciJawaban: document.getElementById("soal-kunci").value
+      };
+
+      showLoader(true, "Menyimpan soal kuis...");
+      try {
+        if (id) {
+          const updated = await api("updateSoalKuis", { id, ...payload });
+          if (updated) {
+            const idx = store.SoalKuis.findIndex(s => s.id === id);
+            if (idx !== -1) store.SoalKuis[idx] = updated;
+          }
+        } else {
+          const created = await api("createSoalKuis", payload);
+          if (created) store.SoalKuis.push(created);
+        }
+        closeModal("modal-form-soal");
+        renderAll();
+        showToast("Soal kuis disimpan!");
+      } catch (err) {
+      } finally {
+        showLoader(false);
+      }
+    });
+
+    async function deleteSoal(id) {
+      showLoader(true, "Menghapus soal...");
+      try {
+        const res = await api("deleteSoalKuis", { id });
+        if (res) {
+          store.SoalKuis = store.SoalKuis.filter(s => s.id !== id);
+          renderAll();
+          showToast("Soal dihapus.");
+        }
+      } catch (e) {
+      } finally {
+        showLoader(false);
+      }
+    }
+
+    // CRUD Member (Users)
+    function openMemberModal(editId = null) {
+      document.getElementById("form-member").reset();
+      document.getElementById("member-id").value = "";
+      const pwdWrap = document.getElementById("member-password-wrap");
+      const pwdInput = document.getElementById("member-password");
+
+      if (editId) {
+        const u = store.Users.find(item => item.id === editId);
+        if (!u) return;
+        document.getElementById("modal-member-heading").textContent = "Edit Akun Member";
+        document.getElementById("member-id").value = u.id;
+        document.getElementById("member-nama").value = u.nama;
+        document.getElementById("member-username").value = u.username;
+        document.getElementById("member-role").value = u.role;
+        document.getElementById("member-aktif").value = String(u.aktif !== false && u.aktif !== "false");
+        pwdWrap.classList.add("hidden");
+        pwdInput.required = false;
+      } else {
+        document.getElementById("modal-member-heading").textContent = "Tambah Member Baru";
+        pwdWrap.classList.remove("hidden");
+        pwdInput.required = true;
+      }
+      openModal("modal-member");
+    }
+
+    document.getElementById("form-member").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const id = document.getElementById("member-id").value;
+      const nama = document.getElementById("member-nama").value.trim();
+      const username = document.getElementById("member-username").value.trim();
+      const role = document.getElementById("member-role").value;
+      const aktif = document.getElementById("member-aktif").value === "true";
+
+      showLoader(true, "Menyimpan data member...");
+      try {
+        if (id) {
+          const updated = await api("updateUsers", { id, username, nama, role, aktif });
+          if (updated) {
+            const idx = store.Users.findIndex(u => u.id === id);
+            if (idx !== -1) store.Users[idx] = updated;
+          }
+        } else {
+          const password = document.getElementById("member-password").value;
+          const created = await api("createUsers", { username, password, nama, role, aktif });
+          if (created) store.Users.push(created);
+        }
+        closeModal("modal-member");
+        renderAll();
+        showToast("Data member diperbarui!");
+      } catch (err) {
+      } finally {
+        showLoader(false);
+      }
+    });
+
+    // Profil & Ganti Password
+    function openProfileModal() {
+      document.getElementById("form-change-password").reset();
+      openModal("modal-profile");
+    }
+
+    document.getElementById("form-change-password").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const passwordLama = document.getElementById("pwd-lama").value;
+      const passwordBaru = document.getElementById("pwd-baru").value;
+      showLoader(true, "Memperbarui password...");
+      try {
+        const res = await api("changePassword", { passwordLama, passwordBaru });
+        if (res) {
+          closeModal("modal-profile");
+          showToast("Password berhasil diperbarui!");
+        }
+      } catch (err) {
+      } finally {
+        showLoader(false);
+      }
+    });
+
+    // Jalankan Aplikasi saat halaman selesai dimuat
+    window.addEventListener("DOMContentLoaded", bootstrapApp);
+  </script>
+</body>
+</html>
